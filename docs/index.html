@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Отдел трафика: гайды и шаблоны</title><style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--accent:#2e5e4e;--accent-soft:#e4efe9;--mark:#fff1c2;--code:#f4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}}
+:root[data-theme="dark"]{--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+header nav{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header .brand{font-weight:700;margin-right:10px}
+header a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px}
+header a:hover{background:var(--accent-soft)}
+header a.active{background:var(--accent);color:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:900px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+aside .toc-title{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em;margin-bottom:8px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:2px 0}
+aside li li{padding-left:12px}
+aside a{color:var(--muted);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--text);background:var(--accent-soft)}
+main{min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+a{color:var(--accent)}
+p,li{max-width:76ch}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.tpl{position:relative;margin:12px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tpl pre{margin:0;padding:16px 16px 18px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 inherit;font-family:inherit}
+.tpl button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;font:13px inherit;font-family:inherit;cursor:pointer}
+.tpl button:hover{background:var(--accent-soft)}
+.tpl pre{padding-right:110px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
+</style></head>
+<body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html">RAD</a><a href="templates.html">Шаблоны</a></nav></header>
+<div class="wrap single"><main><h1 id="отдел-трафика-гайды-и-шаблоны">Отдел трафика: гайды и шаблоны</h1>
+<p>Здесь всё, что нужно для поиска блогеров: гайды по трём проектам и шаблоны первых сообщений. Перед поиском выбери проект: от него зависят критерии, шаблон сообщения и значение в столбце «Кому идёт лид?» в таблице.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Проект</th>
+<th>Кого ищем</th>
+<th>Главное</th>
+<th>Гайд</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TNL</td>
+<td>Экспертов для запусков продюсерского центра TNL</td>
+<td>Профессия, которой можно обучить. Минимумы по подписчикам и просмотрам зависят от рынка. Балл в таблице считается сам</td>
+<td><a href="tnl.html">Гайд TNL</a></td>
+</tr>
+<tr>
+<td>MIR</td>
+<td>Экспертов для собственных запусков Радмира</td>
+<td>Учит зарабатывать на навыке: профессия, товарка, ИИ, наставничество. От 10 000 подписчиков, сторис от 2000</td>
+<td><a href="mir.html">Гайд MIR</a></td>
+</tr>
+<tr>
+<td>RAD</td>
+<td>Блогеров с мужской платёжеспособной аудиторией для трейдинг-проекта Паши (созвон проводит Радмир)</td>
+<td>Трейдинг, крипта, заработок, авто, лакшери. От 50 000 подписчиков, Reels 30 000–50 000</td>
+<td><a href="rad.html">Гайд RAD</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Шаблоны сообщений для всех проектов: <a href="templates.html">Шаблоны сообщений</a>.</p>
+<p>Общие правила для всех проектов:</p>
+<ul>
+<li>Один человек — одна строка в таблице. Перед добавлением проверь столбец «Дубль».</li>
+<li>Ссылку на Instagram вставляй без хвоста после знака «?».</li>
+<li>Пиши только с личных аккаунтов Telegram и Instagram. Писать лидам любого проекта можно только после зелёного или оранжевого цвета в столбце «Оценка лида».</li>
+<li>Если сомневаешься, добавь человека и напиши сомнение в «Комментарии».</li>
+</ul></main></div>
+<script>
+document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('pre').innerText;
+  var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+})});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+</script></body></html>

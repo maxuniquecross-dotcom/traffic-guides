@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MIR: как искать экспертов для запусков Радмира</title><style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--accent:#2e5e4e;--accent-soft:#e4efe9;--mark:#fff1c2;--code:#f4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}}
+:root[data-theme="dark"]{--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+header nav{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header .brand{font-weight:700;margin-right:10px}
+header a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px}
+header a:hover{background:var(--accent-soft)}
+header a.active{background:var(--accent);color:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:900px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+aside .toc-title{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em;margin-bottom:8px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:2px 0}
+aside li li{padding-left:12px}
+aside a{color:var(--muted);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--text);background:var(--accent-soft)}
+main{min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+a{color:var(--accent)}
+p,li{max-width:76ch}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.tpl{position:relative;margin:12px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tpl pre{margin:0;padding:16px 16px 18px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 inherit;font-family:inherit}
+.tpl button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;font:13px inherit;font-family:inherit;cursor:pointer}
+.tpl button:hover{background:var(--accent-soft)}
+.tpl pre{padding-right:110px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
+</style></head>
+<body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html" class="active">MIR</a><a href="rad.html">RAD</a><a href="templates.html">Шаблоны</a></nav></header>
+<div class="wrap"><aside><div class="toc-title">Содержание</div><div class="toc">
+<ul>
+<li><a href="#кто-такой-радмир-и-что-он-предлагает">Кто такой Радмир и что он предлагает</a></li>
+<li><a href="#кого-мы-ищем">Кого мы ищем</a><ul>
+<li><a href="#требования">Требования</a></li>
+<li><a href="#ниши">Ниши</a></li>
+</ul>
+</li>
+<li><a href="#как-искать-в-instagram">Как искать в Instagram</a></li>
+<li><a href="#как-оценить-эксперта">Как оценить эксперта</a></li>
+<li><a href="#как-заносить-в-таблицу">Как заносить в таблицу</a></li>
+<li><a href="#как-писать-экспертам">Как писать экспертам</a></li>
+<li><a href="#созвоны">Созвоны</a></li>
+<li><a href="#как-считается-работа-и-оплата">Как считается работа и оплата</a></li>
+</ul>
+</div>
+</aside><main><h1 id="mir-как-искать-экспертов-для-запусков-радмира">MIR: как искать экспертов для запусков Радмира</h1>
+<p>Твоя задача: находить экспертов, которые учат зарабатывать на конкретном навыке, и заносить их в таблицу с проектом <strong>MIR</strong>. Радмир созванивается с ними и выбирает 1–2 эксперта для своих запусков. Поэтому важно количество созвонов: чем больше подходящих экспертов дойдёт до звонка, тем лучше.</p>
+<p>Критерии здесь шире, чем в TNL. Не сужай поиск, если человек подходит по теме и цифрам: Радмир сам отберёт лучших на созвоне.</p>
+<h2 id="кто-такой-радмир-и-что-он-предлагает">Кто такой Радмир и что он предлагает</h2>
+<p>Радмир — продюсер и партнёр экспертов:</p>
+<ul>
+<li>в инфобизнесе с 2020 года;</li>
+<li>больше 20 проектов своими руками и около 30 в формате консалтинга;</li>
+<li>больше 33 млн ₽ выручки в проектах в 6 разных нишах;</li>
+<li>сильные стороны: продажи, воронки, смыслы;</li>
+<li>берёт не больше 2 проектов в месяц.</li>
+</ul>
+<p><strong>Что получает эксперт.</strong> Обычно эксперт сам снимает сторис и рилсы, пишет посты, продаёт, учится маркетингу и ещё ведёт учеников. Радмир забирает всё, кроме экспертизы, под ключ: воронки, диагностики, упаковку продукта, запуск, продажи. Эксперт занимается продуктом и контентом по плану Радмира.</p>
+<p><strong>Почему эксперту стоит выйти на созвон.</strong> Это шанс найти партнёра надолго: на созвоне Радмир разберёт проект, найдёт точки роста и скажет, сколько реально заработать. Если он уверен в результате, он готов работать с возвратной предоплатой: не сделали результат — предоплата возвращается из его доли.</p>
+<p>Кейсы Радмира, их можно присылать экспертам: <a href="https://vagabond-morocco-b0c.notion.site/10-1a49572509bc8072b706e6bc5e9ca9c3?pvs=4">страница с кейсами</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Кейс</th>
+<th>Что было на старте</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Наставничество по арбитражу крипты (P2P)</td>
+<td>Блогу 2 месяца, 100 подписчиков в канале, нет кейсов и продукта</td>
+<td>973 000 ₽ за 4,5 недели, 9 продаж, средний чек 106 500 ₽, трафик 80 150 ₽</td>
+</tr>
+<tr>
+<td>Консалтинг по инвестициям в крипту</td>
+<td>17 000 в Telegram-канале, продукт по подписке, премиум никогда не продавали</td>
+<td>2 000 000 ₽: 8 человек по 250 000 ₽ при охвате 350 человек</td>
+</tr>
+<tr>
+<td>Сопровождение по инвестициям в фонды и крипту</td>
+<td>—</td>
+<td>15 000 €</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="кого-мы-ищем">Кого мы ищем</h2>
+<p>Эксперта, который учит зарабатывать: у него есть понятный навык (hard skill), и этому навыку можно научить других. Это может быть профессия, ниша заработка, работа с ИИ или наставничество.</p>
+<h3 id="требования">Требования</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Что нужно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Тема</td>
+<td>Заработок, профессия, навык, ИИ, наставничество. Лучше всего — твёрдый навык: веб-дизайн, таргет, настройка чего-либо, товарка</td>
+</tr>
+<tr>
+<td>Охваты сторис</td>
+<td>От 2000. Их видит только сам блогер: на глаз ориентируйся по подписчикам и просмотрам Reels, а точное число узнавай в диалоге</td>
+</tr>
+<tr>
+<td>Подписчики</td>
+<td>От 10 000–15 000. Больше — лучше</td>
+</tr>
+<tr>
+<td>Аудитория</td>
+<td>Живая: реагирует, комментирует, задаёт вопросы. Узко отбирать по аудитории не нужно</td>
+</tr>
+<tr>
+<td>Рынок</td>
+<td>Русскоязычный блог</td>
+</tr>
+<tr>
+<td>Свой продукт</td>
+<td>Плюс, но не обязательно: Радмир умеет запускать и с нуля</td>
+</tr>
+<tr>
+<td>Кейсы учеников</td>
+<td>Плюс. Если их нет, но эксперт сильный — всё равно добавляй</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если сомневаешься, подходит ли человек, добавь его и напиши сомнение в «Комментарии». Для MIR лучше лишний лид, чем пропущенный.</p>
+<h3 id="ниши">Ниши</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ниша</th>
+<th>Примеры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Онлайн-профессии</td>
+<td>Веб-дизайнер, таргетолог, SMM, монтажёр, моушн-дизайнер, копирайтер, авитолог</td>
+</tr>
+<tr>
+<td>Заработок на маркетплейсах</td>
+<td>Товарка, менеджер маркетплейсов, Wildberries, Ozon</td>
+</tr>
+<tr>
+<td>ИИ</td>
+<td>Нейросети для работы, ИИ-агенты, автоматизация</td>
+</tr>
+<tr>
+<td>Деньги и инвестиции</td>
+<td>Трейдинг, крипта, P2P, инвестиции</td>
+</tr>
+<tr>
+<td>Наставники</td>
+<td>Наставники по любой из тем выше, которые уже ведут учеников</td>
+</tr>
+</tbody>
+</table></div>
+<p>Не подходят: лайфстайл без навыка, развлекательные блоги, классический бизнес с точкой и штатом, сами продюсеры и онлайн-школы.</p>
+<h2 id="как-искать-в-instagram">Как искать в Instagram</h2>
+<p>Ищи так же, как в гайде TNL: поиск по словам, хештеги, блок «Suggested for you» у подходящих экспертов, комментаторы у крупных блогеров ниши.</p>
+<p>Примеры запросов (меняй их и не повторяй одни и те же):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>Запросы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Онлайн-профессии</td>
+<td>веб-дизайн обучение, таргетолог наставник, монтаж рилс заработок, smm специалист с нуля, авитолог</td>
+</tr>
+<tr>
+<td>Маркетплейсы</td>
+<td>товарка с нуля, wildberries обучение, менеджер маркетплейсов, выход на ozon</td>
+</tr>
+<tr>
+<td>ИИ</td>
+<td>нейросети заработок, ИИ для бизнеса, ии-агенты, автоматизация продаж</td>
+</tr>
+<tr>
+<td>Деньги</td>
+<td>трейдинг обучение, p2p арбитраж, крипта для новичков, инвестиции с нуля</td>
+</tr>
+<tr>
+<td>Наставники</td>
+<td>наставник по заработку, удалённая профессия, профессия с нуля</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="как-оценить-эксперта">Как оценить эксперта</h2>
+<ol>
+<li><strong>Навык.</strong> Понятно ли за 10 секунд, чему он учит и как на этом зарабатывают? Если нет, это не наш эксперт.</li>
+<li><strong>Живая аудитория.</strong> Открой 5–10 последних Reels: есть ли комментарии с вопросами, просьбы «научите», «сколько стоит»?</li>
+<li><strong>Цифры.</strong> Подписчики от 10 000, просмотры Reels не в десятки раз меньше подписчиков. 50 000 подписчиков и 1000 просмотров — накрутка или мёртвая аудитория.</li>
+<li><strong>Активность.</strong> Последний пост или Reels свежие, человек ведёт блог сейчас.</li>
+</ol>
+<h2 id="как-заносить-в-таблицу">Как заносить в таблицу</h2>
+<p>Таблица та же. В столбце «Кому идёт лид?» выбери <strong>MIR</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Столбец</th>
+<th>Что вписывать для MIR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Контакты, рынок, ниша</td>
+<td>Как в гайде TNL. Нет подходящей ниши — «Другое», навык пиши в «Чем занимается»</td>
+</tr>
+<tr>
+<td>Подписчики, просмотры, лайки, лучшее видео, последний пост</td>
+<td>Как в гайде TNL, по главной площадке</td>
+</tr>
+<tr>
+<td>Свой продукт</td>
+<td>Курс, наставничество или школа, если есть</td>
+</tr>
+<tr>
+<td>Новичка можно быстро обучить</td>
+<td>Галочка, если навык передаваемый</td>
+</tr>
+<tr>
+<td>Понимает английский, возраст, внешний вид</td>
+<td>Не обязательны</td>
+</tr>
+<tr>
+<td>Комментарий</td>
+<td>Охваты сторис, если узнал, и всё, что поможет Радмиру: «есть кейсы учеников», «продаёт наставничество за 50 000 ₽»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Балл для MIR не считается. Радмир оценивает экспертов сам на созвоне.</p>
+<h2 id="как-писать-экспертам">Как писать экспертам</h2>
+<p>Радмир сам пишет персонально: 10–15 минут изучает профиль и пишет короткий заход на 2–3 предложения, чтобы человек ответил. Предложение и кейсы — уже после ответа. Делай так же: шаблоны на странице «Шаблоны сообщений», раздел MIR. Первое сообщение обязательно подстрой под человека.</p>
+<p>Писать эксперту можно только после зелёного или оранжевого цвета в столбце «Оценка лида», как в TNL. Пишем с личных аккаунтов Telegram и Instagram.</p>
+<h2 id="созвоны">Созвоны</h2>
+<p>Созвоны с Радмиром — по вечерам по Москве. С 7 по 15 декабря он занят с 11:00 до 17:00 МСК, поэтому ставь созвоны на вечер. Время созвона согласуй с руководителем.</p>
+<h2 id="как-считается-работа-и-оплата">Как считается работа и оплата</h2>
+<p>Так же, как в TNL: по таблице и по скриншотам в твоём чате отчётности. Первое сообщение — ❤️, диалог — 👍🏻, подтверждение звонка — 🔥. Был ли звонок, руководитель уточняет у Радмира.</p></main></div>
+<script>
+document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('pre').innerText;
+  var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+})});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+</script></body></html>
