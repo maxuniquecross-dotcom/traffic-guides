@@ -228,7 +228,7 @@ Shall I set up a 20-30 minute intro Zoom call with our head producer? What times
 
 ## AL
 
-Компании в США, которые ставят бассейны (Флорида, Южная Каролина) и камины (Техас). Пишем на английском, с маленьких букв, как в шаблоне. Подставь {name} — имя владельца, {company} — компанию, {city} — город, {your name} — своё имя латиницей. Цену не называем, кейсы не выдумываем. Как искать контакты и что отвечать дальше — в [гайде AL](al.html).
+Компании в США, которые ставят бассейны (Флорида) и камины (Техас). Пишем на английском, с маленьких букв, как в шаблоне. Подставь {name} — имя владельца, {company} — компанию, {city} — город, {your name} — своё имя латиницей. Цену не называем, кейсы не выдумываем. Как искать контакты и что отвечать дальше — в [гайде AL](al.html).
 
 ### Бассейны: WhatsApp
 
@@ -248,7 +248,7 @@ do you ever have homeowners who like the quote but can't picture the pool in the
 we turn a photo of their backyard into a realistic preview with the pool installed. happy to make one for one of your current leads, free, so you can see if it helps.
 ```
 
-Вариант C. Самое короткое. Для Южной Каролины замени «florida» на «south carolina».
+Вариант C. Самое короткое
 
 ```template
 hi {name}, {your name} here.
