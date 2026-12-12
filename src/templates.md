@@ -224,3 +224,160 @@ Shall I set up a 20-30 minute intro Zoom call with our head producer? What times
 
 Интересно будет узнать больше?
 ```
+
+
+## AL
+
+Компании в США, которые ставят бассейны (Флорида, Южная Каролина) и камины (Техас). Пишем на английском, с маленьких букв, как в шаблоне. Подставь {name} — имя владельца, {company} — компанию, {city} — город, {your name} — своё имя латиницей. Цену не называем, кейсы не выдумываем. Как искать контакты и что отвечать дальше — в [гайде AL](al.html).
+
+### Бассейны: WhatsApp
+
+Вариант A. Польза сразу
+
+```template
+hi {name}, this is {your name}. i came across {company} while looking at pool builders in {city}.
+we make photo previews for pool companies: you send a picture of a client's backyard, and we send back the same yard with the pool in it, so the homeowner can see it before they sign.
+would it be ok if i sent you an example?
+```
+
+Вариант B. Через боль
+
+```template
+hi {name}, quick question about {company}.
+do you ever have homeowners who like the quote but can't picture the pool in their own yard, so they keep "thinking about it"?
+we turn a photo of their backyard into a realistic preview with the pool installed. happy to make one for one of your current leads, free, so you can see if it helps.
+```
+
+Вариант C. Самое короткое. Для Южной Каролины замени «florida» на «south carolina».
+
+```template
+hi {name}, {your name} here.
+we help pool builders in florida close more quotes by showing homeowners their own backyard with the finished pool, made from one photo.
+can i send you a quick example?
+```
+
+### Бассейны: Instagram, сообщение странице компании
+
+Вариант A
+
+```template
+hi {company} team, love the projects on your page.
+we make photo previews for pool builders: a picture of the client's backyard becomes a realistic image of the same yard with your pool in it. it helps homeowners say yes faster.
+who's the best person to send an example to?
+```
+
+Вариант B
+
+```template
+hi there, quick one for the {company} team.
+when a homeowner asks "how will it look in my yard?", we can answer with a picture: their real backyard with the pool installed, made from one photo.
+want me to send a sample here?
+```
+
+Вариант C
+
+```template
+hi {company} team, we work with pool companies on one thing: showing homeowners their own backyard with the pool before they sign.
+we'd be glad to make a free preview for one of your current clients. should i send it here or to someone on your team?
+```
+
+### Бассейны: в личку фаундеру
+
+Вариант A. Уважение к его делу
+
+```template
+hi {name}, i saw what you've built with {company}, the backyards on your page look great.
+i run a small team that makes photo previews for pool builders: one photo of a client's yard, and we send back that yard with the pool in it.
+i'd like to make one for you, free, for any project you're quoting right now. worth a try?
+```
+
+Вариант B. Через результат
+
+```template
+hi {name}, {your name} here.
+most homeowners decide on a pool when they can see it. we make that possible: a realistic picture of their own backyard with the pool, made from one photo, ready for your sales call.
+if you send me a backyard you're quoting this week, i'll send the preview back for free.
+```
+
+Вариант C. Короткое, на ответ «да» или «нет»
+
+```template
+hi {name}, quick question: would a realistic picture of a client's own backyard with your pool in it help you close more quotes?
+if yes, i'll make one for you free, just send a yard photo.
+```
+
+### Камины (Техас): WhatsApp
+
+Вариант A
+
+```template
+hi {name}, this is {your name}. i found {company} while looking at fireplace installers in {city}.
+we make photo previews: you send a picture of a client's living room, and we send back the same room with the fireplace installed, so they can see it before they buy.
+send me a photo of a room you're quoting and we'll make a free preview.
+```
+
+Вариант B
+
+```template
+hi {name}, quick question about {company}.
+do homeowners ever like the fireplace you quote but can't picture it in their own living room, so they hold off?
+send me a photo of a living room you're quoting now, and we'll show it with the fireplace installed. free, no strings attached.
+```
+
+Вариант C
+
+```template
+hi {name}, {your name} here.
+we help fireplace companies in texas close more quotes: from one photo of a client's living room we make a realistic picture of the same room with the fireplace in.
+want to test it on one of your current projects? send a photo and we'll do it free.
+```
+
+### Камины (Техас): Instagram, сообщение странице компании
+
+Вариант A
+
+```template
+hi {company} team, love the installs on your page.
+we make photo previews for fireplace companies: a picture of the client's living room becomes a realistic image of the same room with your fireplace in it. it helps homeowners decide faster.
+send me a photo of a room you're quoting and we'll make a free preview.
+```
+
+Вариант B
+
+```template
+hi there, quick one for the {company} team.
+when a homeowner asks "how will it look in my living room?", we can answer with a picture: their real room with your fireplace installed, made from one photo.
+send us a photo from a project you're quoting, and we'll make a free preview.
+```
+
+Вариант C
+
+```template
+hi {company} team, we work with fireplace companies on one thing: showing homeowners their own living room with the fireplace before they buy.
+want to try it free on one of your current projects? just send a room photo here.
+```
+
+### Камины (Техас): в личку фаундеру
+
+Вариант A
+
+```template
+hi {name}, i saw what you've built with {company}, the installs on your page look great.
+i run a small team that makes photo previews for fireplace companies: one photo of a client's living room, and we send back that room with the fireplace in it.
+i'd like to make one for you, free, for any project you're quoting right now. worth a try?
+```
+
+Вариант B
+
+```template
+hi {name}, {your name} here.
+most homeowners decide on a fireplace once they can see it in their own home. we make that possible: a realistic picture of their living room with your fireplace, made from one photo.
+send me a room you're quoting this week, and i'll send the preview back for free.
+```
+
+Вариант C
+
+```template
+hi {name}, quick question: would a realistic picture of a client's own living room with your fireplace in it help you close more quotes?
+if yes, send me a room photo and i'll make one free.
+```
