@@ -228,7 +228,7 @@ Shall I set up a 20-30 minute intro Zoom call with our head producer? What times
 
 ## AL
 
-Компании в США, которые ставят бассейны (Флорида) и камины (Техас). Пишем на английском, с маленьких букв, как в шаблоне. Подставь {name} — имя владельца, {company} — компанию, {city} — город, {your name} — своё имя латиницей. Цену не называем, кейсы не выдумываем. Как искать контакты и что отвечать дальше — в [гайде AL](al.html).
+Компании в США, которые ставят бассейны (Флорида) и камины (Техас). Пишем на английском, с маленьких букв, как в шаблоне. Подставь {name} — имя владельца, {company} — компанию, {city} — город, {your name} — своё имя латиницей. В каждом сообщении три мысли: работаем только с компаниями Флориды (камины — Техаса), это инструмент (tool), и мы настраиваем его под их бассейны или камины. Цену не называем, кейсы не выдумываем. Как искать контакты и что отвечать дальше — в [гайде AL](al.html).
 
 ### Бассейны: WhatsApp
 
@@ -236,7 +236,7 @@ Shall I set up a 20-30 minute intro Zoom call with our head producer? What times
 
 ```template
 hi {name}, this is {your name}. i came across {company} while looking at pool builders in {city}.
-we make photo previews for pool companies: you send a picture of a client's backyard, and we send back the same yard with the pool in it, so the homeowner can see it before they sign.
+we work only with pool companies in florida. we've built a tool that turns a photo of a client's backyard into a realistic image of the same yard with the pool in it, and we set it up for each company: your pool shapes, finishes and style.
 would it be ok if i sent you an example?
 ```
 
@@ -245,14 +245,15 @@ would it be ok if i sent you an example?
 ```template
 hi {name}, quick question about {company}.
 do you ever have homeowners who like the quote but can't picture the pool in their own yard, so they keep "thinking about it"?
-we turn a photo of their backyard into a realistic preview with the pool installed. happy to make one for one of your current leads, free, so you can see if it helps.
+we make a tool for florida pool builders that shows the client their own backyard with the pool installed, from one photo. we tailor it to each company's pools, so it shows your designs, not generic ones.
+happy to make one for one of your current leads, free, so you can see if it helps.
 ```
 
 Вариант C. Самое короткое
 
 ```template
 hi {name}, {your name} here.
-we help pool builders in florida close more quotes by showing homeowners their own backyard with the finished pool, made from one photo.
+we help florida pool builders close more quotes with a simple tool: one photo of a homeowner's backyard becomes a realistic picture of that yard with your pool in it. we set it up around your own pool designs.
 can i send you a quick example?
 ```
 
@@ -262,7 +263,7 @@ can i send you a quick example?
 
 ```template
 hi {company} team, love the projects on your page.
-we make photo previews for pool builders: a picture of the client's backyard becomes a realistic image of the same yard with your pool in it. it helps homeowners say yes faster.
+we work with pool builders in florida on one thing: a tool that turns a photo of a client's backyard into a realistic image of the same yard with your pool in it. we set it up for each company, with your own pool designs.
 who's the best person to send an example to?
 ```
 
@@ -270,14 +271,14 @@ who's the best person to send an example to?
 
 ```template
 hi there, quick one for the {company} team.
-when a homeowner asks "how will it look in my yard?", we can answer with a picture: their real backyard with the pool installed, made from one photo.
+when a homeowner asks "how will it look in my yard?", our tool answers with a picture: their real backyard with your pool installed, made from one photo. we build it only for florida pool companies and tailor it to each one's pools.
 want me to send a sample here?
 ```
 
 Вариант C
 
 ```template
-hi {company} team, we work with pool companies on one thing: showing homeowners their own backyard with the pool before they sign.
+hi {company} team, we make one tool for florida pool builders: it shows homeowners their own backyard with your pool before they sign. it's set up around your designs, not generic pools.
 we'd be glad to make a free preview for one of your current clients. should i send it here or to someone on your team?
 ```
 
@@ -287,7 +288,7 @@ we'd be glad to make a free preview for one of your current clients. should i se
 
 ```template
 hi {name}, i saw what you've built with {company}, the backyards on your page look great.
-i run a small team that makes photo previews for pool builders: one photo of a client's yard, and we send back that yard with the pool in it.
+i run a small team that works only with florida pool builders. we make a tool that turns one photo of a client's yard into that yard with your pool in it, set up around your own designs.
 i'd like to make one for you, free, for any project you're quoting right now. worth a try?
 ```
 
@@ -295,7 +296,7 @@ i'd like to make one for you, free, for any project you're quoting right now. wo
 
 ```template
 hi {name}, {your name} here.
-most homeowners decide on a pool when they can see it. we make that possible: a realistic picture of their own backyard with the pool, made from one photo, ready for your sales call.
+most homeowners decide on a pool when they can see it. our tool makes that possible for florida pool builders: a realistic picture of the client's own backyard with your pool, made from one photo and tailored to your designs, ready for your sales call.
 if you send me a backyard you're quoting this week, i'll send the preview back for free.
 ```
 
@@ -303,7 +304,7 @@ if you send me a backyard you're quoting this week, i'll send the preview back f
 
 ```template
 hi {name}, quick question: would a realistic picture of a client's own backyard with your pool in it help you close more quotes?
-if yes, i'll make one for you free, just send a yard photo.
+we build this tool for florida pool companies and set it up around each one's pools. if yes, send a yard photo and i'll make one free.
 ```
 
 ### Камины (Техас): WhatsApp
@@ -312,7 +313,7 @@ if yes, i'll make one for you free, just send a yard photo.
 
 ```template
 hi {name}, this is {your name}. i found {company} while looking at fireplace installers in {city}.
-we make photo previews: you send a picture of a client's living room, and we send back the same room with the fireplace installed, so they can see it before they buy.
+we work only with fireplace companies in texas. our tool turns a photo of a client's living room into a realistic picture of the same room with the fireplace installed, and we set it up for each company: your models, finishes and style.
 send me a photo of a room you're quoting and we'll make a free preview.
 ```
 
@@ -321,14 +322,14 @@ send me a photo of a room you're quoting and we'll make a free preview.
 ```template
 hi {name}, quick question about {company}.
 do homeowners ever like the fireplace you quote but can't picture it in their own living room, so they hold off?
-send me a photo of a living room you're quoting now, and we'll show it with the fireplace installed. free, no strings attached.
+we make a tool for texas fireplace companies that shows the client their own room with your fireplace in it, tailored to your models. send me a photo of a living room you're quoting now, and we'll show it with the fireplace installed. free, no strings attached.
 ```
 
 Вариант C
 
 ```template
 hi {name}, {your name} here.
-we help fireplace companies in texas close more quotes: from one photo of a client's living room we make a realistic picture of the same room with the fireplace in.
+we help texas fireplace companies close more quotes with a simple tool: one photo of a client's living room becomes a realistic picture of the same room with your fireplace in. we set it up around your own models.
 want to test it on one of your current projects? send a photo and we'll do it free.
 ```
 
@@ -338,7 +339,7 @@ want to test it on one of your current projects? send a photo and we'll do it fr
 
 ```template
 hi {company} team, love the installs on your page.
-we make photo previews for fireplace companies: a picture of the client's living room becomes a realistic image of the same room with your fireplace in it. it helps homeowners decide faster.
+we work with fireplace companies in texas on one thing: a tool that turns a photo of the client's living room into a realistic image of the same room with your fireplace in it. we set it up for each company, with your own models.
 send me a photo of a room you're quoting and we'll make a free preview.
 ```
 
@@ -346,14 +347,14 @@ send me a photo of a room you're quoting and we'll make a free preview.
 
 ```template
 hi there, quick one for the {company} team.
-when a homeowner asks "how will it look in my living room?", we can answer with a picture: their real room with your fireplace installed, made from one photo.
+when a homeowner asks "how will it look in my living room?", our tool answers with a picture: their real room with your fireplace installed, made from one photo. we build it only for texas fireplace companies and tailor it to each one's models.
 send us a photo from a project you're quoting, and we'll make a free preview.
 ```
 
 Вариант C
 
 ```template
-hi {company} team, we work with fireplace companies on one thing: showing homeowners their own living room with the fireplace before they buy.
+hi {company} team, we make one tool for texas fireplace companies: it shows homeowners their own living room with your fireplace before they buy. it's set up around your models, not generic ones.
 want to try it free on one of your current projects? just send a room photo here.
 ```
 
@@ -363,7 +364,7 @@ want to try it free on one of your current projects? just send a room photo here
 
 ```template
 hi {name}, i saw what you've built with {company}, the installs on your page look great.
-i run a small team that makes photo previews for fireplace companies: one photo of a client's living room, and we send back that room with the fireplace in it.
+i run a small team that works only with texas fireplace companies. we make a tool that turns one photo of a client's living room into that room with your fireplace in it, set up around your own models.
 i'd like to make one for you, free, for any project you're quoting right now. worth a try?
 ```
 
@@ -371,7 +372,7 @@ i'd like to make one for you, free, for any project you're quoting right now. wo
 
 ```template
 hi {name}, {your name} here.
-most homeowners decide on a fireplace once they can see it in their own home. we make that possible: a realistic picture of their living room with your fireplace, made from one photo.
+most homeowners decide on a fireplace once they can see it in their own home. our tool makes that possible for texas fireplace companies: a realistic picture of the client's living room with your fireplace, made from one photo and tailored to your models.
 send me a room you're quoting this week, and i'll send the preview back for free.
 ```
 
@@ -379,5 +380,5 @@ send me a room you're quoting this week, and i'll send the preview back for free
 
 ```template
 hi {name}, quick question: would a realistic picture of a client's own living room with your fireplace in it help you close more quotes?
-if yes, send me a room photo and i'll make one free.
+we build this tool for texas fireplace companies and set it up around each one's models. if yes, send me a room photo and i'll make one free.
 ```
