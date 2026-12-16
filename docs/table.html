@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Таблица: как пользоваться и как считается оценка</title><style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--accent:#2e5e4e;--accent-soft:#e4efe9;--mark:#fff1c2;--code:#f4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}}
+:root[data-theme="dark"]{--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+header nav{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header .brand{font-weight:700;margin-right:10px}
+header a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px}
+header a:hover{background:var(--accent-soft)}
+header a.active{background:var(--accent);color:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:900px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+aside .toc-title{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em;margin-bottom:8px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:2px 0}
+aside li li{padding-left:12px}
+aside a{color:var(--muted);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--text);background:var(--accent-soft)}
+main{min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+a{color:var(--accent)}
+p,li{max-width:76ch}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.tpl{position:relative;margin:12px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tpl pre{margin:0;padding:16px 16px 18px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 inherit;font-family:inherit}
+.tpl button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;font:13px inherit;font-family:inherit;cursor:pointer}
+.tpl button:hover{background:var(--accent-soft)}
+.tpl pre{padding-right:110px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
+</style></head>
+<body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html">RAD</a><a href="al.html">AL</a><a href="table.html" class="active">Таблица</a><a href="templates.html">Шаблоны</a></nav></header>
+<div class="wrap"><aside><div class="toc-title">Содержание</div><div class="toc">
+<ul>
+<li><a href="#порядок-работы-с-одним-лидом">Порядок работы с одним лидом</a></li>
+<li><a href="#статус-лида">Статус лида</a></li>
+<li><a href="#как-вставлять-ссылки">Как вставлять ссылки</a></li>
+<li><a href="#что-означают-цвета">Что означают цвета</a></li>
+<li><a href="#оценка-продюсеров">Оценка продюсеров</a></li>
+<li><a href="#балл">Балл</a></li>
+<li><a href="#оплата">Оплата</a></li>
+</ul>
+</div>
+</aside><main><h1 id="таблица-как-пользоваться-и-как-считается-оценка">Таблица: как пользоваться и как считается оценка</h1>
+<p>Это общие правила таблицы «Поиск блогеров для запусков» для всех проектов: TNL, MIR, RAD и AL. Что искать в каждом проекте, написано в его гайде.</p>
+<p><strong>Коротко:</strong></p>
+<ul>
+<li>Один человек — одна строка на листе «Контакты». Начинай с первой пустой строки.</li>
+<li>Сначала выбери проект в столбце «Кому идёт лид?»: от него зависят нужные столбцы и балл.</li>
+<li>Писать лиду можно только после зелёного или оранжевого цвета в столбце «Оценка лида».</li>
+<li><strong>Ниже синей линии (после строки 415) обязательно:</strong> как только написал лиду, меняй «Статус» с «Новый» на «Отправлено». Так руководитель видит, кому уже написали, а кому ещё нет.</li>
+</ul>
+<div class="route"><p><strong>Какой проект выбрать.</strong> Сначала смотри рынок, потом подписчики. Ниши у проектов могут совпадать: проект решают рынок и цифры.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>Рынок</th>
+<th>Подписчики</th>
+<th>Проект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Любой блогер или эксперт</td>
+<td>Иностран, РУ в иностран</td>
+<td>по минимумам гайда TNL</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>10 000 – 49 999</td>
+<td><strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>от 50 000</td>
+<td><strong>TNL</strong>, если проходит минимумы TNL для СНГ, иначе <strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Блогер без навыка: авто, пацанские блоги, лакшери, темщики</td>
+<td>СНГ</td>
+<td>50 000 – 199 999</td>
+<td><strong>RAD</strong></td>
+</tr>
+<tr>
+<td>Любой блогер</td>
+<td>СНГ</td>
+<td>от 200 000</td>
+<td><strong>TNL</strong>, если проходит минимумы TNL для СНГ, иначе <strong>RAD</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Минимумы TNL для СНГ: средние просмотры от 40 000, лучшее видео от 700 000, лайки от 400, последний пост не старше 2 недель, не сфера услуг. Меньше этих подписчиков в СНГ не берём. MIR и RAD — только СНГ.</p></div>
+<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div><details class="sec" id="порядок-работы-с-одним-лидом"><summary><h2>Порядок работы с одним лидом</h2></summary><div class="body">
+<ol>
+<li>Открой профиль и проверь минимумы своего проекта по его гайду. Не проходит — иди к следующему.</li>
+<li>Вставь ссылку на профиль в первую пустую строку и посмотри на столбец «Дубль». Красное «ДУБЛЬ» — человек уже есть в таблице: очисти свою строку и ищи дальше.</li>
+<li>Заполни имя и контакты: все соцсети из описания профиля, личный Telegram или другой контакт. Впиши своё имя и дату.</li>
+<li>Выбери, кому идёт лид, рынок и нишу. Ненужные для проекта столбцы станут серыми — их не заполняй.</li>
+<li>Запиши цифры: подписчики, средние просмотры, лайки, лучшее видео, когда вышел последний пост.</li>
+<li>Заполни остальные белые столбцы: кто в аудитории, свой продукт, галочки, возраст.</li>
+<li>Поставь статус «Новый».</li>
+<li>Дождись оценки продюсеров в столбце «Оценка лида».</li>
+<li>Зелёный или оранжевый — пиши лиду по шаблону своего проекта. Сразу после отправки поменяй статус на «Отправлено».</li>
+</ol>
+</div></details><details class="sec" id="статус-лида"><summary><h2>Статус лида</h2></summary><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Статус</th>
+<th>Когда ставить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Новый</td>
+<td>Ты занёс лида в таблицу и ещё не писал ему</td>
+</tr>
+<tr>
+<td>Отправлено</td>
+<td>Ты отправил лиду первое сообщение. Ниже синей линии (после строки 415) это обязательно</td>
+</tr>
+<tr>
+<td>Ответил</td>
+<td>Лид ответил на сообщение</td>
+</tr>
+<tr>
+<td>Переговоры</td>
+<td>Идёт диалог или договариваетесь о созвоне</td>
+</tr>
+<tr>
+<td>Отказ</td>
+<td>Лид отказался</td>
+</tr>
+<tr>
+<td>Не подходит</td>
+<td>После проверки оказалось, что лид не подходит</td>
+</tr>
+</tbody>
+</table></div>
+<p>Статус «Написали» — старый вариант. Ниже синей линии вместо него ставь «Отправлено».</p>
+</div></details><details class="sec" id="как-вставлять-ссылки"><summary><h2>Как вставлять ссылки</h2></summary><div class="body">
+<p>В столбец Instagram вставляй только ссылку на профиль: без кода после знака «?», не на пост, рилс или сторис. Неправильную ссылку таблица подсветит красным и поставит балл 0, а ещё из-за неё может не сработать проверка на дубли.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Хорошо</th>
+<th>Плохо</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://www.instagram.com/ilya.kudris</td>
+<td>https://www.instagram.com/ilya.kudris?cplk=MXh5bDZxcDV2bzk5cg==</td>
+</tr>
+<tr>
+<td>https://www.instagram.com/dawoodzahidai</td>
+<td>https://www.instagram.com/dawoodzahidai?rpxt=dWdoOHZsMDFqYnMy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все остальные соцсети из описания профиля вписывай в «Другая соцсеть», через запятую.</p>
+</div></details><details class="sec" id="что-означают-цвета"><summary><h2>Что означают цвета</h2></summary><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Цвет или пометка</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Звёздочка * в заголовке</td>
+<td>Поле обязательное</td>
+</tr>
+<tr>
+<td>Красная пустая ячейка</td>
+<td>Ты пропустил обязательное поле, заполни его</td>
+</tr>
+<tr>
+<td>Красная заполненная ячейка</td>
+<td>Из-за неё балл стал 0: лид не проходит минимум своего проекта или стоит не в своём проекте (например, MIR или RAD вне СНГ)</td>
+</tr>
+<tr>
+<td>Жёлтая ячейка</td>
+<td>Показатель средний, балл ниже</td>
+</tr>
+<tr>
+<td>Зелёная ячейка</td>
+<td>Показатель в идеальном диапазоне</td>
+</tr>
+<tr>
+<td>Серая ячейка</td>
+<td>Для этого проекта столбец не нужен. Оставь пустым</td>
+</tr>
+<tr>
+<td>«Субъективно» в заголовке</td>
+<td>Точного ответа нет, решай по описанию в гайде</td>
+</tr>
+<tr>
+<td>Синяя линия под строкой 415</td>
+<td>Ниже неё обязательно меняем статус на «Отправлено» после сообщения</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если навести на заголовок столбца, появится подсказка, что в него вписывать. Полная памятка — на листе «Подсказки».</p>
+</div></details><details class="sec" id="оценка-продюсеров"><summary><h2>Оценка продюсеров</h2></summary><div class="body">
+<p>Столбец «Оценка лида» заполняют продюсеры: красят ячейку цветом.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Цвет</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Зелёный</td>
+<td>Хороший лид, пиши ему</td>
+</tr>
+<tr>
+<td>Оранжевый</td>
+<td>Лид подходит, можно писать</td>
+</tr>
+<tr>
+<td>Красный</td>
+<td>Не пиши</td>
+</tr>
+<tr>
+<td>Без цвета</td>
+<td>Продюсеры ещё не смотрели, жди</td>
+</tr>
+</tbody>
+</table></div>
+<p>В столбце «Фидбэк по лидам» продюсеры пишут, что не так. Читай его: так быстрее поймёшь, кого искать.</p>
+</div></details><details class="sec" id="балл"><summary><h2>Балл</h2></summary><div class="body">
+<p>Столбец «Балл» считается сам, его не трогай. Максимум 100: от 70 он зелёный, 40–69 жёлтый, ниже 40 красный. У каждого проекта свои правила балла:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Проект</th>
+<th>Где правила</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TNL</td>
+<td><a href="tnl.html#как-считается-балл">Гайд TNL → Как считается балл</a></td>
+</tr>
+<tr>
+<td>MIR</td>
+<td><a href="mir.html#как-считается-балл-mir">Гайд MIR → Как считается балл MIR</a></td>
+</tr>
+<tr>
+<td>RAD</td>
+<td><a href="rad.html#как-считается-балл-rad">Гайд RAD → Как считается балл RAD</a></td>
+</tr>
+<tr>
+<td>AL</td>
+<td><a href="al.html#как-считается-балл-al">Гайд AL → Как считается балл AL</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>У всех проектов балл 0, если ссылка Instagram неправильная. У MIR и RAD балл 0, если рынок не СНГ, а также если лид по подписчикам и минимумам уже подходит в TNL (схема выше).</p>
+<p>Балл — подсказка, а не решение. Решают продюсеры в «Оценке лида».</p>
+</div></details><details class="sec" id="оплата"><summary><h2>Оплата</h2></summary><div class="body">
+<p>Работа считается по таблице и по твоему чату отчётности:</p>
+<ul>
+<li><strong>Таблица</strong> — количество зелёных лидов с твоим именем.</li>
+<li><strong>Чат отчётов</strong> — скриншоты, максимум 3 на одного лида: первое сообщение — ❤️, диалог — 👍🏻, подтверждение созвона — 🔥.</li>
+</ul>
+<p>Подробно — в <a href="tnl.html#как-считается-работа-и-оплата">гайде TNL → Как считается работа и оплата</a>. Статус в таблице должен совпадать с тем, что ты отправил в чат: написал лиду — «Отправлено».</p></div></details></main></div>
+<script>
+document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('pre').innerText;
+  var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+})});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+</script></body></html>

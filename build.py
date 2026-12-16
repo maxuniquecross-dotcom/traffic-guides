@@ -9,7 +9,7 @@ import markdown
 
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "docs"
-PAGES = [("index", "Главная"), ("tnl", "TNL"), ("mir", "MIR"), ("rad", "RAD"), ("al", "AL"), ("templates", "Шаблоны")]
+PAGES = [("index", "Главная"), ("tnl", "TNL"), ("mir", "MIR"), ("rad", "RAD"), ("al", "AL"), ("table", "Таблица"), ("templates", "Шаблоны")]
 PLACEHOLDER = re.compile(r"(\{[^{}\n]+\}|\b(?:ИМЯ|НИША|ТЕМА|NAME|NICHE)\b)")
 
 CSS = """
