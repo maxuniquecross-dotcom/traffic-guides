@@ -42,6 +42,25 @@ code{background:var(--code);padding:1px 5px;border-radius:4px}
 .tpl pre{padding-right:110px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
 </style></head>
 <body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html">RAD</a><a href="al.html" class="active">AL</a><a href="templates.html">Шаблоны</a></nav></header>
@@ -81,7 +100,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </div>
 </aside><main><h1 id="al-компании-по-установке-бассейнов-и-каминов-в-сша">AL: компании по установке бассейнов и каминов в США</h1>
 <p>В AL мы ищем не блогеров, а <strong>компании</strong>. Это фирмы в США, которые ставят бассейны и камины. Пишем им на английском.</p>
-<h2 id="что-за-проект">Что за проект</h2>
+<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div><details class="sec" id="что-за-проект"><summary><h2>Что за проект</h2></summary><div class="body">
 <p>Компания продаёт бассейн или камин. Покупатель (homeowner) долго думает: он не может представить, как это будет выглядеть у него дома.</p>
 <p>Мы решаем эту проблему. Компания присылает фото двора или гостиной своего клиента. Мы возвращаем реалистичную картинку <strong>того же двора с бассейном</strong> или <strong>той же комнаты с камином</strong>. Клиент видит результат до того, как подпишет договор, и быстрее соглашается.</p>
 <p>Твоя задача:</p>
@@ -91,7 +110,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li>Написать первое сообщение по шаблону.</li>
 <li>Довести диалог по шаблонам до созвона.</li>
 </ol>
-<h2 id="кого-ищем">Кого ищем</h2>
+</div></details><details class="sec" id="кого-ищем"><summary><h2>Кого ищем</h2></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -118,8 +137,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li><strong>Компания в нужном штате:</strong> бассейны — только Флорида, камины — только Техас. Другие штаты и пары не берём. Смотри город в шапке профиля, адрес на сайте или в Google Maps.</li>
 <li><strong>Компания ставит бассейны или камины.</strong> Если фирма только чистит бассейны (pool cleaning, pool service) или только чистит дымоходы (chimney sweep), пропускай.</li>
 </ul>
-<h2 id="как-искать">Как искать</h2>
-<h3 id="в-instagram">В Instagram</h3>
+</div></details><details class="sec" id="как-искать"><summary><h2>Как искать</h2></summary><div class="body">
+<details class="sub" id="в-instagram"><summary><h3>В Instagram</h3></summary><div class="body">
 <ol>
 <li><strong>Поиск по словам.</strong> Вводи запросы из таблицы ниже, добавляй город. Смотри вкладку с аккаунтами.</li>
 <li><strong>Хештеги.</strong> Например, #floridapools или #texasfireplace. Смотри свежие публикации: там работают живые компании.</li>
@@ -168,11 +187,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Пример запроса: «pool builder tampa», «electric fireplace houston».</p>
-<h3 id="в-google-maps">В Google Maps</h3>
+</div></details><details class="sub" id="в-google-maps"><summary><h3>В Google Maps</h3></summary><div class="body">
 <p>Набери в Google Maps запрос с городом, например «pool builder Orlando». У компании в карточке есть сайт и телефон, а на сайте обычно ссылки на Instagram и Facebook. Так ты найдёшь фирмы, которые плохо видны в поиске Instagram.</p>
-<h2 id="как-найти-whatsapp-и-facebook">Как найти WhatsApp и Facebook</h2>
+</div></details></div></details><details class="sec" id="как-найти-whatsapp-и-facebook"><summary><h2>Как найти WhatsApp и Facebook</h2></summary><div class="body">
 <p>Сначала находим Instagram компании. Потом ищем личный контакт: в WhatsApp и Facebook отвечают чаще, чем в Instagram. Лучше всего писать владельцу (owner, founder) лично.</p>
-<h3 id="шаг-1-кто-владелец">Шаг 1. Кто владелец</h3>
+<details class="sub" id="шаг-1-кто-владелец"><summary><h3>Шаг 1. Кто владелец</h3></summary><div class="body">
 <ul>
 <li><strong>Шапка Instagram.</strong> Часто пишут «Owner: @ник» или имя.</li>
 <li><strong>Публикации.</strong> Владелец часто в кадре или отмечен на фото.</li>
@@ -180,7 +199,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li><strong>Google Maps.</strong> В ответах на отзывы бывает подпись: «Thanks! – John, owner».</li>
 <li><strong>Поиск Google.</strong> Запрос «название компании owner».</li>
 </ul>
-<h3 id="шаг-2-whatsapp">Шаг 2. WhatsApp</h3>
+</div></details><details class="sub" id="шаг-2-whatsapp"><summary><h3>Шаг 2. WhatsApp</h3></summary><div class="body">
 <ul>
 <li><strong>Кнопки в профиле Instagram.</strong> У бизнес-аккаунтов бывают кнопки «Contact», «Call», «Text» или «WhatsApp». Нажми и посмотри номер.</li>
 <li><strong>Ссылка в шапке.</strong> Открой её: на страницах-визитках (Linktree и похожих) часто есть WhatsApp, Facebook и телефон.</li>
@@ -188,12 +207,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li><strong>Проверка номера без сохранения в контакты.</strong> Открой в браузере ссылку <code>wa.me/1XXXXXXXXXX</code>, где после «1» идут 10 цифр номера, без пробелов, скобок и дефисов. Если у номера есть WhatsApp, откроется чат.</li>
 </ul>
 <p>В США WhatsApp есть не у всех, многие пользуются обычными SMS. Номера без WhatsApp — это нормально. Тогда пиши в Facebook.</p>
-<h3 id="шаг-3-facebook">Шаг 3. Facebook</h3>
+</div></details><details class="sub" id="шаг-3-facebook"><summary><h3>Шаг 3. Facebook</h3></summary><div class="body">
 <ul>
 <li><strong>Страница компании.</strong> Найди название компании в поиске Facebook или по ссылке с сайта. На странице есть кнопка «Message».</li>
 <li><strong>Личный Facebook владельца.</strong> Ищи по имени и фамилии и проверяй город и работу в профиле. Владельцы часто публикуют работы компании у себя. Твоё сообщение попадёт ему в «Запросы на переписку», поэтому первое сообщение должно быть понятным.</li>
 </ul>
-<h3 id="куда-писать">Куда писать</h3>
+</div></details><details class="sub" id="куда-писать"><summary><h3>Куда писать</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -220,7 +239,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 </tbody>
 </table></div>
-<h2 id="как-заносить-в-таблицу">Как заносить в таблицу</h2>
+</div></details></div></details><details class="sec" id="как-заносить-в-таблицу"><summary><h2>Как заносить в таблицу</h2></summary><div class="body">
 <p>Таблица та же, что у других проектов. Одна компания — одна строка. Перед добавлением проверь столбец «Дубль».</p>
 <div class="table"><table>
 <thead>
@@ -300,7 +319,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 </tbody>
 </table></div>
-<h3 id="как-считается-балл-al">Как считается балл AL</h3>
+<details class="sub" id="как-считается-балл-al"><summary><h3>Как считается балл AL</h3></summary><div class="body">
 <p>Балл считается сам. <strong>100</strong>, если подходят рынок, ниша и язык. <strong>0</strong>, если хотя бы одно не так:</p>
 <ul>
 <li>это не бассейны во Флориде и не камины в Техасе: другой штат, другая ниша, бассейны в Техасе или камины во Флориде;</li>
@@ -308,7 +327,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li>неправильная ссылка в столбце Instagram.</li>
 </ul>
 <p>Дальше компанию оценивает Алексей в столбце «Оценка лида».</p>
-<h2 id="как-писать">Как писать</h2>
+</div></details></div></details><details class="sec" id="как-писать"><summary><h2>Как писать</h2></summary><div class="body">
 <p>Писать можно только после зелёного или оранжевого цвета в столбце «Оценка лида»: его ставит Алексей. Пиши со своих личных аккаунтов Instagram, Facebook и WhatsApp.</p>
 <p>Шаблоны — на странице <a href="templates.html#al">«Шаблоны сообщений»</a>, раздел AL. Там по три варианта (A, B, C) для каждого канала.</p>
 <ul>
@@ -321,32 +340,37 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <li><strong>Ничего не выдумывай.</strong> Никаких «мы работали с 50 компаниями» и кейсов: их пока нет.</li>
 <li><strong>Отмечай, какой вариант отправил.</strong> Мы сравниваем, на какой вариант больше отвечают.</li>
 </ul>
-<h3 id="когда-писать">Когда писать</h3>
+<details class="sub" id="когда-писать"><summary><h3>Когда писать</h3></summary><div class="body">
 <p>Пиши в рабочее время компании. Зимой Флорида отстаёт от Минска на 8 часов, Техас — на 9. Когда у них 9 утра, в Минске 17:00 (Флорида) или 18:00 (Техас). Лучше всего писать с 17:00 до полуночи по Минску.</p>
-<h2 id="после-ответа">После ответа</h2>
+</div></details></div></details><details class="sec" id="после-ответа"><summary><h2>После ответа</h2></summary><div class="body">
 <p>Диалог ведёшь ты по шаблонам ниже. Если вопроса нет в шаблонах, не придумывай ответ: спроси в чате «База знаний».</p>
-<h3 id="ответили-да-пришлите-пример">Ответили «да, пришлите пример»</h3>
+<details class="sub" id="ответили-да-пришлите-пример"><summary><h3>Ответили «да, пришлите пример»</h3></summary><div class="body">
 <p>Отправь пример «до и после» из чата «База знаний» и попроси фото их проекта:</p>
 <div class="tpl"><button type="button">Скопировать</button><pre>here&#x27;s an example: the client&#x27;s photo and the same yard with the pool.
 if you send me a photo of a backyard you&#x27;re quoting now, i&#x27;ll make a preview for your client, free.</pre></div>
 <p>Для каминов вместо «yard with the pool» пиши «room with the fireplace», вместо «backyard» — «living room».</p>
-<h3 id="прислали-фото">Прислали фото</h3>
+</div></details><details class="sub" id="прислали-фото"><summary><h3>Прислали фото</h3></summary><div class="body">
 <p>Перешли фото Алексею в чат «База знаний»: превью он делает сам. Компании ответь:</p>
 <div class="tpl"><button type="button">Скопировать</button><pre>got it, thank you! i&#x27;ll send the preview back as soon as it&#x27;s ready.</pre></div>
-<h3 id="превью-готово">Превью готово</h3>
+</div></details><details class="sub" id="превью-готово"><summary><h3>Превью готово</h3></summary><div class="body">
 <p>Отправь превью и предложи созвон:</p>
 <div class="tpl"><button type="button">Скопировать</button><pre>here&#x27;s the preview for your client.
 would you be open to a quick 15-minute call this week? we&#x27;ll show how your team can get these for every quote.</pre></div>
-<h3 id="спрашивают-цену">Спрашивают цену</h3>
+</div></details><details class="sub" id="спрашивают-цену"><summary><h3>Спрашивают цену</h3></summary><div class="body">
 <div class="tpl"><button type="button">Скопировать</button><pre>it depends on how many previews you need, so we usually go over it on a short call. what day works for you?</pre></div>
 <p>Согласились на созвон — сразу напиши Алексею в чат «База знаний»: компания, контакт, удобные день и время.</p>
-<h2 id="отчёты">Отчёты</h2>
-<p>Скриншоты присылай в свой обычный чат отчётов, как в других проектах.</p></main></div>
+</div></details></div></details><details class="sec" id="отчёты"><summary><h2>Отчёты</h2></summary><div class="body">
+<p>Скриншоты присылай в свой обычный чат отчётов, как в других проектах.</p></div></details></main></div>
 <script>
 document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
   var t=b.parentNode.querySelector('pre').innerText;
   var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
 })});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
 function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 </script></body></html>

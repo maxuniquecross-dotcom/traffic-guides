@@ -42,6 +42,25 @@ code{background:var(--code);padding:1px 5px;border-radius:4px}
 .tpl pre{padding-right:110px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
 </style></head>
 <body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html" class="active">MIR</a><a href="rad.html">RAD</a><a href="al.html">AL</a><a href="templates.html">Шаблоны</a></nav></header>
@@ -66,8 +85,53 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </div>
 </aside><main><h1 id="mir-как-искать-экспертов-для-запусков-радмира">MIR: как искать экспертов для запусков Радмира</h1>
 <p>Твоя задача: находить экспертов, которые учат зарабатывать на конкретном навыке, и заносить их в таблицу с проектом <strong>MIR</strong>. Радмир созванивается с ними и выбирает 1–2 эксперта для своих запусков. Поэтому важно количество созвонов: чем больше подходящих экспертов дойдёт до звонка, тем лучше.</p>
+<p><strong>Коротко:</strong> только СНГ, 10 000–49 999 подписчиков, эксперт учит навыку или профессии. От 50 000 подписчиков эксперт идёт в TNL, русскоязычные эксперты за рубежом — тоже в TNL.</p>
+<div class="route"><p><strong>Какой проект выбрать.</strong> Сначала смотри рынок, потом подписчики. Ниши у проектов могут совпадать: проект решают рынок и цифры.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>Рынок</th>
+<th>Подписчики</th>
+<th>Проект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Любой блогер или эксперт</td>
+<td>Иностран, РУ в иностран</td>
+<td>по минимумам гайда TNL</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>10 000 – 49 999</td>
+<td><strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>от 50 000</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Блогер без навыка: авто, пацанские блоги, лакшери, темщики</td>
+<td>СНГ</td>
+<td>50 000 – 199 999</td>
+<td><strong>RAD</strong></td>
+</tr>
+<tr>
+<td>Любой блогер</td>
+<td>СНГ</td>
+<td>от 200 000</td>
+<td><strong>TNL</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Меньше этих цифр в СНГ не берём. MIR и RAD — только СНГ.</p></div>
 <p>Критерии здесь шире, чем в TNL. Не сужай поиск, если человек подходит по теме и цифрам: Радмир сам отберёт лучших на созвоне.</p>
-<h2 id="кто-такой-радмир-и-что-он-предлагает">Кто такой Радмир и что он предлагает</h2>
+<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div><details class="sec" id="кто-такой-радмир-и-что-он-предлагает"><summary><h2>Кто такой Радмир и что он предлагает</h2></summary><div class="body">
 <p>Радмир — продюсер и партнёр экспертов:</p>
 <ul>
 <li>в инфобизнесе с 2020 года;</li>
@@ -107,9 +171,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 </tbody>
 </table></div>
-<h2 id="кого-мы-ищем">Кого мы ищем</h2>
+</div></details><details class="sec" id="кого-мы-ищем"><summary><h2>Кого мы ищем</h2></summary><div class="body">
 <p>Эксперта, который учит зарабатывать: у него есть понятный навык (hard skill), и этому навыку можно научить других. Это может быть профессия, ниша заработка, работа с ИИ или наставничество.</p>
-<h3 id="требования">Требования</h3>
+<details class="sub" id="требования"><summary><h3>Требования</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -128,7 +192,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Подписчики</td>
-<td>От 10 000–15 000. Больше — лучше</td>
+<td>От 10 000 до 49 999. 15 000–49 999 отлично. От 50 000 — это уже TNL, в MIR не заноси</td>
 </tr>
 <tr>
 <td>Аудитория</td>
@@ -136,7 +200,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Рынок</td>
-<td>Русскоязычный блог</td>
+<td>Только СНГ. Русскоязычные эксперты за рубежом и иностранцы — это TNL</td>
 </tr>
 <tr>
 <td>Свой продукт</td>
@@ -149,7 +213,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Если сомневаешься, подходит ли человек, добавь его и напиши сомнение в «Комментарии». Для MIR лучше лишний лид, чем пропущенный.</p>
-<h3 id="ниши">Ниши</h3>
+</div></details><details class="sub" id="ниши"><summary><h3>Ниши</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -181,7 +245,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Не подходят: лайфстайл без навыка, развлекательные блоги, классический бизнес с точкой и штатом, сами продюсеры и онлайн-школы.</p>
-<h2 id="как-искать-в-instagram">Как искать в Instagram</h2>
+</div></details></div></details><details class="sec" id="как-искать-в-instagram"><summary><h2>Как искать в Instagram</h2></summary><div class="body">
 <p>Ищи так же, как в гайде TNL: поиск по словам, хештеги, блок «Suggested for you» у подходящих экспертов, комментаторы у крупных блогеров ниши.</p>
 <p>Примеры запросов (меняй их и не повторяй одни и те же):</p>
 <div class="table"><table>
@@ -214,14 +278,14 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 </tbody>
 </table></div>
-<h2 id="как-оценить-эксперта">Как оценить эксперта</h2>
+</div></details><details class="sec" id="как-оценить-эксперта"><summary><h2>Как оценить эксперта</h2></summary><div class="body">
 <ol>
 <li><strong>Навык.</strong> Понятно ли за 10 секунд, чему он учит и как на этом зарабатывают? Если нет, это не наш эксперт.</li>
 <li><strong>Живая аудитория.</strong> Открой 5–10 последних Reels: есть ли комментарии с вопросами, просьбы «научите», «сколько стоит»?</li>
-<li><strong>Цифры.</strong> Подписчики от 10 000, просмотры Reels не в десятки раз меньше подписчиков. 50 000 подписчиков и 1000 просмотров — накрутка или мёртвая аудитория.</li>
+<li><strong>Цифры.</strong> Подписчики от 10 000 до 49 999, просмотры Reels не в десятки раз меньше подписчиков. 50 000 подписчиков и 1000 просмотров — накрутка или мёртвая аудитория.</li>
 <li><strong>Активность.</strong> Последний пост или Reels свежие, человек ведёт блог сейчас.</li>
 </ol>
-<h2 id="как-заносить-в-таблицу">Как заносить в таблицу</h2>
+</div></details><details class="sec" id="как-заносить-в-таблицу"><summary><h2>Как заносить в таблицу</h2></summary><div class="body">
 <p>Таблица та же. В столбце «Кому идёт лид?» выбери <strong>MIR</strong>.</p>
 <div class="table"><table>
 <thead>
@@ -258,16 +322,16 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Балл для MIR считается сам по критериям Радмира, максимум 100: от 70 он зелёный, 40–69 жёлтый, ниже 40 красный. Ячейки, из-за которых балл 0, подсвечиваются красным. Серые столбцы («Понимает английский», «Красивый внешний вид», «Возраст») для MIR заполнять не нужно.</p>
-<h3 id="как-считается-балл-mir">Как считается балл MIR</h3>
+<details class="sub" id="как-считается-балл-mir"><summary><h3>Как считается балл MIR</h3></summary><div class="body">
 <p><strong>Сразу 0</strong>, если хотя бы одно:</p>
 <ul>
 <li>неправильная ссылка в столбце Instagram: с кодом после «?», на пост, рилс или сторис;</li>
-<li>подписчиков меньше 10 000;</li>
+<li>подписчиков меньше 10 000 или от 50 000 (от 50 000 — это TNL);</li>
 <li>средние просмотры меньше 2000 или в 20 раз меньше подписчиков;</li>
 <li>последний пост старше 1,5 месяца;</li>
 <li>аудитория «Развлекательная»;</li>
 <li>ниша «Просто блогеры»;</li>
-<li>рынок «Иностран» или язык видео не русский.</li>
+<li>рынок не СНГ или язык видео не русский.</li>
 </ul>
 <p><strong>Иначе сумма баллов:</strong></p>
 <div class="table"><table>
@@ -280,7 +344,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <tbody>
 <tr>
 <td>Подписчики</td>
-<td>от 50 000 — 25, от 15 000 — 20, от 10 000 — 10</td>
+<td>от 30 000 — 25, от 15 000 — 20, от 10 000 — 10</td>
 </tr>
 <tr>
 <td>Средние просмотры</td>
@@ -305,18 +369,23 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Охваты сторис в балл не входят: их видит только сам эксперт. Если узнал, впиши в «Комментарий».</p>
-<h2 id="как-писать-экспертам">Как писать экспертам</h2>
+</div></details></div></details><details class="sec" id="как-писать-экспертам"><summary><h2>Как писать экспертам</h2></summary><div class="body">
 <p>Сначала изучи профиль, потом пиши. Шаблон — на странице «Шаблоны сообщений», раздел MIR. Обязательно подстрой его под человека: вставь тему блога и факт, который сам увидел в профиле.</p>
 <p>Писать эксперту можно только после зелёного или оранжевого цвета в столбце «Оценка лида», как в TNL. Пишем с личных аккаунтов Telegram и Instagram.</p>
-<h2 id="созвоны">Созвоны</h2>
+</div></details><details class="sec" id="созвоны"><summary><h2>Созвоны</h2></summary><div class="body">
 <p>Созвоны с Радмиром — по вечерам по Москве. С 7 по 15 декабря он занят с 11:00 до 17:00 МСК, поэтому ставь созвоны на вечер. Время созвона согласуй с руководителем.</p>
-<h2 id="как-считается-работа-и-оплата">Как считается работа и оплата</h2>
-<p>Так же, как в TNL: по таблице и по скриншотам в твоём чате отчётности. Первое сообщение — ❤️, диалог — 👍🏻, подтверждение звонка — 🔥. Был ли звонок, руководитель уточняет у Радмира.</p></main></div>
+</div></details><details class="sec" id="как-считается-работа-и-оплата"><summary><h2>Как считается работа и оплата</h2></summary><div class="body">
+<p>Так же, как в TNL: по таблице и по скриншотам в твоём чате отчётности. Первое сообщение — ❤️, диалог — 👍🏻, подтверждение звонка — 🔥. Был ли звонок, руководитель уточняет у Радмира.</p></div></details></main></div>
 <script>
 document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
   var t=b.parentNode.querySelector('pre').innerText;
   var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
 })});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
 function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 </script></body></html>

@@ -42,6 +42,25 @@ code{background:var(--code);padding:1px 5px;border-radius:4px}
 .tpl pre{padding-right:110px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
 </style></head>
 <body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html" class="active">RAD</a><a href="al.html">AL</a><a href="templates.html">Шаблоны</a></nav></header>
@@ -68,7 +87,52 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </div>
 </aside><main><h1 id="rad-как-искать-блогеров-для-трейдинг-проекта-паши">RAD: как искать блогеров для трейдинг-проекта Паши</h1>
 <p>RAD — это блогеры для <strong>проекта Паши</strong>. Твоя задача: находить блогеров с большой мужской платёжеспособной аудиторией и заносить их в таблицу с проектом <strong>RAD</strong>. Здесь мы ищем не экспертов для запуска, как в TNL и MIR, а <strong>аудиторию</strong>. Профессия блогера не важна, важно, кто его смотрит.</p>
-<h2 id="что-за-проект">Что за проект</h2>
+<p><strong>Коротко:</strong> только СНГ, 50 000–199 999 подписчиков в Instagram, мужская аудитория, блогер сам ничему не учит. Экспертов в RAD не заносим: из СНГ до 50 000 они идут в MIR, от 50 000 — в TNL. Блогеры от 200 000 и все, кто вне СНГ, — тоже TNL.</p>
+<div class="route"><p><strong>Какой проект выбрать.</strong> Сначала смотри рынок, потом подписчики. Ниши у проектов могут совпадать: проект решают рынок и цифры.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>Рынок</th>
+<th>Подписчики</th>
+<th>Проект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Любой блогер или эксперт</td>
+<td>Иностран, РУ в иностран</td>
+<td>по минимумам гайда TNL</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>10 000 – 49 999</td>
+<td><strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>от 50 000</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Блогер без навыка: авто, пацанские блоги, лакшери, темщики</td>
+<td>СНГ</td>
+<td>50 000 – 199 999</td>
+<td><strong>RAD</strong></td>
+</tr>
+<tr>
+<td>Любой блогер</td>
+<td>СНГ</td>
+<td>от 200 000</td>
+<td><strong>TNL</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Меньше этих цифр в СНГ не берём. MIR и RAD — только СНГ.</p></div>
+<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div><details class="sec" id="что-за-проект"><summary><h2>Что за проект</h2></summary><div class="body">
 <p>Проект Паши монетизирует аудиторию блогера <strong>без курсов и рассрочек</strong>. Спонсор проекта — международный брокер (например, FxPro). Он платит за каждого нового активного клиента. Подписчику ничего не продают:</p>
 <ol>
 <li>Блогер переводит подписчиков в закрытый Telegram-канал.</li>
@@ -78,9 +142,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </ol>
 <p>Блогеру не нужно становиться финансовым блогером, вести обучение или что-то продавать. Он снимает контент по медиаплану в формате «сначала сам разобрался и проверил — потом рассказываю вам». Всё остальное делает команда: медиаплан, сценарии, Telegram-канал, кураторы, продажи.</p>
 <p>Поэтому профессия блогера не важна, важна аудитория. Идеальная аудитория — мужчины, у которых есть деньги и которым уже близка тема заработка: им проще всего предложить трейдинг. Чем больше охваты блогера и чем у него больше площадок, тем ценнее блогер для проекта.</p>
-<h3 id="путь-лида">Путь лида</h3>
+<details class="sub" id="путь-лида"><summary><h3>Путь лида</h3></summary><div class="body">
 <p>Ты находишь блогера и договариваешься о созвоне → Радмир созванивается с ним, оценивает потенциал и делает предложение → передаёт блогера Паше. Поэтому в сообщениях блогерам созвон всегда с Радмиром.</p>
-<h3 id="что-отвечать-на-вопросы-блогера">Что отвечать на вопросы блогера</h3>
+</div></details><details class="sub" id="что-отвечать-на-вопросы-блогера"><summary><h3>Что отвечать на вопросы блогера</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -124,8 +188,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Если вопрос не из таблицы, не придумывай: скажи, что всё расскажет Радмир на созвоне, и пришли презентацию для блогеров (возьми у руководителя). <strong>Никаких обещаний дохода</strong> ни блогеру, ни его подписчикам: ни «гарантированного заработка», ни «x10», ни цифр из презентации.</p>
-<h2 id="кого-мы-ищем">Кого мы ищем</h2>
-<h3 id="требования">Требования</h3>
+</div></details></div></details><details class="sec" id="кого-мы-ищем"><summary><h2>Кого мы ищем</h2></summary><div class="body">
+<details class="sub" id="требования"><summary><h3>Требования</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -140,7 +204,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Подписчики</td>
-<td>От 50 000 в Instagram. Больше — лучше, 50 000–150 000 и выше отлично</td>
+<td>От 50 000 до 199 999 в Instagram. 100 000–199 999 отлично. От 200 000 — это уже TNL, в RAD не заноси</td>
 </tr>
 <tr>
 <td>Просмотры Reels</td>
@@ -156,12 +220,16 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Рынок</td>
-<td>Русскоязычный блог: Россия, СНГ, Кавказ</td>
+<td>Только СНГ: Россия, страны СНГ, Кавказ. Русскоязычные блогеры за рубежом и иностранцы — это TNL</td>
+</tr>
+<tr>
+<td>Кто блогер</td>
+<td>Не эксперт: он ничему не учит, у него просто аудитория. Если человек учит профессии или навыку (в том числе трейдингу), это MIR или TNL</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Не берём</strong>, если просмотры в десятки раз меньше подписчиков. Например, 50 000 подписчиков и 1000 просмотров — это накрутка или нецелевая аудитория. Аудитория, набранная на пранках и случайных вирусных видео, тоже не подходит.</p>
-<h3 id="темы-блогов">Темы блогов</h3>
+</div></details><details class="sub" id="темы-блогов"><summary><h3>Темы блогов</h3></summary><div class="body">
 <div class="table"><table>
 <thead>
 <tr>
@@ -171,28 +239,28 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </thead>
 <tbody>
 <tr>
-<td>Трейдинг, крипта, инвестиции, P2P</td>
-<td>Лучший вариант: аудитория уже прогрета к теме</td>
-</tr>
-<tr>
-<td>Заработок и около-бизнес</td>
-<td>Темщики, «пацанские» схемы заработка, бизнес-блоги</td>
+<td>Автоблоги</td>
+<td>Обзоры, перекуп, тюнинг: лучший вариант</td>
 </tr>
 <tr>
 <td>Лакшери-жизнь с пацанской аудиторией</td>
 <td>Машины, путешествия, дорогая жизнь, если смотрят в основном парни</td>
 </tr>
 <tr>
-<td>Автоблоги</td>
-<td>Обзоры, перекуп, тюнинг: очень хорошо заходят</td>
+<td>Пацанские блоги и заработок</td>
+<td>Темщики, «пацанские» схемы заработка</td>
 </tr>
 <tr>
 <td>Блогеры с религиозной аудиторией</td>
 <td>Например, Кавказ. Здесь работает подача «халяльный заработок»: ничего не продаём, кредитов и рассрочек нет</td>
 </tr>
+<tr>
+<td>Трейдинг, крипта, инвестиции</td>
+<td>Только если блогер сам ничему не учит: показывает жизнь вокруг денег. Трейдер, который учит торговать, — это эксперт: MIR или TNL</td>
+</tr>
 </tbody>
 </table></div>
-<h2 id="как-искать">Как искать</h2>
+</div></details></div></details><details class="sec" id="как-искать"><summary><h2>Как искать</h2></summary><div class="body">
 <p>Ищи по словам и хештегам, через блок «Suggested for you» у подходящих блогеров и в комментариях у крупных блогеров этих тем: там сидят блогеры поменьше с той же аудиторией.</p>
 <div class="table"><table>
 <thead>
@@ -203,12 +271,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </thead>
 <tbody>
 <tr>
-<td>Трейдинг и крипта</td>
-<td>трейдинг, трейдер, крипта, биткоин, p2p арбитраж, форекс, инвестиции</td>
-</tr>
-<tr>
 <td>Заработок</td>
-<td>заработок, темки, бизнес с нуля, как заработать, перекуп</td>
+<td>темки, как заработать, перекуп, пацанский бизнес</td>
 </tr>
 <tr>
 <td>Лакшери</td>
@@ -221,14 +285,14 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Меняй запросы и не повторяй одни и те же.</p>
-<h2 id="как-оценить-аудиторию">Как оценить аудиторию</h2>
+</div></details><details class="sec" id="как-оценить-аудиторию"><summary><h2>Как оценить аудиторию</h2></summary><div class="body">
 <ol>
 <li><strong>Кто в комментариях.</strong> Открой 5–10 последних Reels. Пишут в основном парни? Обсуждают деньги, машины, заработок? Это наш блогер.</li>
 <li><strong>Живые ли просмотры.</strong> Просмотры Reels должны быть сопоставимы с подписчиками, а не в десятки раз меньше.</li>
 <li><strong>Платёжеспособность.</strong> Косвенные признаки: обсуждают покупки, машины, путешествия, бизнес. Школьная аудитория — не наша.</li>
 <li><strong>Другие площадки.</strong> Проверь ссылки в описании профиля: YouTube, Telegram-канал. Запиши их и их цифры.</li>
 </ol>
-<h2 id="как-заносить-в-таблицу">Как заносить в таблицу</h2>
+</div></details><details class="sec" id="как-заносить-в-таблицу"><summary><h2>Как заносить в таблицу</h2></summary><div class="body">
 <p>Таблица та же. В столбце «Кому идёт лид?» выбери <strong>RAD</strong>.</p>
 <div class="table"><table>
 <thead>
@@ -248,7 +312,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Ниша</td>
-<td>Трейдинг и крипта — «Крипта». Остальное — «Другое», тему пиши в «Чем занимается»: «автоблог», «лакшери», «темщик»</td>
+<td>Авто, лакшери, пацанские блоги, темщики — «Другое», тему пиши в «Чем занимается»: «автоблог», «лакшери», «темщик». Трейдинг и крипта без обучения — «Крипта»</td>
 </tr>
 <tr>
 <td>Подписчики, средние просмотры, лучшее видео, лайки, последний пост</td>
@@ -269,14 +333,14 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Балл для RAD считается сам по критериям этого гайда, максимум 100: от 70 он зелёный, 40–69 жёлтый, ниже 40 красный. Ячейки, из-за которых балл 0, подсвечиваются красным. Ненужные для RAD столбцы серые. Дальше блогера оценивает руководитель в столбце «Оценка лида», а на созвоне — Радмир.</p>
-<h3 id="как-считается-балл-rad">Как считается балл RAD</h3>
+<details class="sub" id="как-считается-балл-rad"><summary><h3>Как считается балл RAD</h3></summary><div class="body">
 <p><strong>Сразу 0</strong>, если хотя бы одно:</p>
 <ul>
 <li>неправильная ссылка в столбце Instagram: с кодом после «?», на пост, рилс или сторис;</li>
-<li>подписчиков меньше 50 000;</li>
+<li>подписчиков меньше 50 000 или от 200 000 (от 200 000 — это TNL);</li>
 <li>средние просмотры меньше 5000 или в 20 раз меньше подписчиков: это накрутка или нецелевая аудитория;</li>
 <li>последний пост старше 1,5 месяца;</li>
-<li>рынок «Иностран» или язык видео не русский.</li>
+<li>рынок не СНГ или язык видео не русский.</li>
 </ul>
 <p><strong>Иначе сумма баллов:</strong></p>
 <div class="table"><table>
@@ -297,7 +361,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tr>
 <tr>
 <td>Ниша</td>
-<td>«Крипта» — 20; «Товарка», «Вендинг», «Просто блогеры», «Другое» (авто, лакшери, темщики) — 10; остальные — 5</td>
+<td>«Другое» (авто, лакшери, пацанские блоги, темщики) — 20; «Крипта», «Товарка», «Вендинг», «Просто блогеры» — 10; остальные — 5</td>
 </tr>
 <tr>
 <td>Другие площадки</td>
@@ -310,14 +374,19 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 </tbody>
 </table></div>
 <p>Долю мужчин в аудитории таблица не видит: пиши её в «Комментарий».</p>
-<h2 id="как-писать-блогерам">Как писать блогерам</h2>
+</div></details></div></details><details class="sec" id="как-писать-блогерам"><summary><h2>Как писать блогерам</h2></summary><div class="body">
 <p>Писать блогеру можно только после зелёного или оранжевого цвета в столбце «Оценка лида», как в TNL.</p>
-<p>Шаблоны — на странице «Шаблоны сообщений», раздел RAD. Первое сообщение короткое: зацепить и получить ответ. Модель и презентацию присылай после ответа. Про деньги и условия не обещай ничего сверх шаблона: цифры обсуждает Радмир на созвоне.</p></main></div>
+<p>Шаблоны — на странице «Шаблоны сообщений», раздел RAD. Первое сообщение короткое: зацепить и получить ответ. Модель и презентацию присылай после ответа. Про деньги и условия не обещай ничего сверх шаблона: цифры обсуждает Радмир на созвоне.</p></div></details></main></div>
 <script>
 document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
   var t=b.parentNode.querySelector('pre').innerText;
   var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
 })});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
 function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 </script></body></html>

@@ -53,6 +53,25 @@ code{background:var(--code);padding:1px 5px;border-radius:4px}
 .tpl pre{padding-right:110px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
 """
 
@@ -62,6 +81,11 @@ document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener(
   var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
 })});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
 function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 """
 
@@ -88,7 +112,25 @@ def templates_html(body: str) -> str:
     return re.sub(r'<pre><code class="language-template">(.*?)</code></pre>', repl, body, flags=re.S)
 
 
+def collapse(body: str, tag: str, cls: str, inner=None) -> str:
+    """Каждый заголовок tag с текстом до следующего такого же — в сворачиваемый блок <details>."""
+    parts = re.split(rf'(<{tag} id="[^"]*">.*?</{tag}>)', body, flags=re.S)
+    out = [parts[0]]
+    for i in range(1, len(parts), 2):
+        m = re.match(rf'<{tag} id="([^"]*)">(.*?)</{tag}>', parts[i], flags=re.S)
+        content = parts[i + 1] if i + 1 < len(parts) else ""
+        if inner:
+            content = inner(content)
+        out.append(f'<details class="{cls}" id="{m.group(1)}"><summary><{tag}>{m.group(2)}</{tag}></summary>'
+                   f'<div class="body">{content}</div></details>')
+    return "".join(out)
+
+
 def build() -> None:
+    routing_md = (SRC / "_routing.md").read_text(encoding="utf-8")
+    routing = markdown.markdown(routing_md, extensions=["tables"])
+    routing = re.sub(r"<table>", '<div class="table"><table>', routing).replace("</table>", "</table></div>")
+    routing = f'<div class="route">{routing}</div>'
     OUT.mkdir(exist_ok=True)
     for name, title in PAGES:
         md_text = (SRC / f"{name}.md").read_text(encoding="utf-8")
@@ -99,6 +141,11 @@ def build() -> None:
         body = conv.convert(md_text)
         body = re.sub(r"<table>", '<div class="table"><table>', body).replace("</table>", "</table></div>")
         body = templates_html(body)
+        body = body.replace("<p>{{ROUTING}}</p>", routing)
+        if name != "index":
+            body = collapse(body, "h2", "sec", inner=lambda c: collapse(c, "h3", "sub"))
+            tools = '<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div>'
+            body = re.sub(r"(<details class=\"sec\")", tools + r"\1", body, count=1)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body)
         page_title = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
         toc = conv.toc if name != "index" else ""
