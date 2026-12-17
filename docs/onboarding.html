@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Онбординг: как мы работаем</title><style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--accent:#2e5e4e;--accent-soft:#e4efe9;--mark:#fff1c2;--code:#f4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}}
+:root[data-theme="dark"]{--bg:#151614;--panel:#1d1f1c;--text:#ecebe6;--muted:#a3a29b;--line:#30332e;--accent:#8fc7af;--accent-soft:#22302a;--mark:#4a3f14;--code:#232622}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+header nav{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header .brand{font-weight:700;margin-right:10px}
+header a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px}
+header a:hover{background:var(--accent-soft)}
+header a.active{background:var(--accent);color:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:900px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+aside .toc-title{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em;margin-bottom:8px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:2px 0}
+aside li li{padding-left:12px}
+aside a{color:var(--muted);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--text);background:var(--accent-soft)}
+main{min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+a{color:var(--accent)}
+p,li{max-width:76ch}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.tpl{position:relative;margin:12px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tpl pre{margin:0;padding:16px 16px 18px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 inherit;font-family:inherit}
+.tpl button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;font:13px inherit;font-family:inherit;cursor:pointer}
+.tpl button:hover{background:var(--accent-soft)}
+.tpl pre{padding-right:110px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.updated{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+.route{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:6px 16px 4px;margin:18px 0 26px}
+.route .table{background:var(--panel)}
+.tools{display:flex;gap:8px;margin:6px 0 14px}
+.tools button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:14px inherit;font-family:inherit;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details{scroll-margin-top:72px}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;padding:0;border:0;font-size:20px}
+details.sec>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);font-size:16px;transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px}
+details.sub{border-top:1px solid var(--line);margin:0}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:10px}
+details.sub>summary h3{margin:0;font-size:17px}
+details.sub>.body{padding:0 4px 10px 26px}
+details.sec>.body>details.sub:first-child{margin-top:4px}
+.mm{position:relative;margin:18px 0 26px;padding:16px 16px 6px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.mm-root{display:inline-block;background:var(--accent);color:var(--panel);font-weight:700;border-radius:10px;padding:8px 14px;margin-bottom:6px}
+.mm-hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+.mm ol{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--accent-soft);margin-left:16px}
+.mm li.step{position:relative;display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:6px 14px;align-items:start;padding:8px 0 8px 22px;max-width:none}
+.mm li.step::before{content:"";position:absolute;left:-18px;top:22px;width:28px;border-top:2px solid var(--accent-soft)}
+.mm .num{position:absolute;left:-33px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--panel);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.mm a.st{font-weight:600;color:var(--text);text-decoration:none;padding:3px 0;line-height:1.35}
+.mm a.st:hover{color:var(--accent)}
+.mm .leaves{display:flex;flex-wrap:wrap;gap:6px}
+.mm .leaves a{font-size:13.5px;line-height:1.3;text-decoration:none;color:var(--text);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.mm .leaves a:hover{border-color:var(--accent)}
+.stepnum{color:var(--muted);font-size:13px;font-weight:600;margin-left:auto;white-space:nowrap}
+a.next{display:inline-block;margin:14px 0 4px;padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--panel);text-decoration:none;font-weight:600}
+a.next:hover{opacity:.9}
+@media (max-width:640px){.mm li.step{grid-template-columns:minmax(0,1fr)}.mm{padding:14px 10px 4px}}
+.mmap{margin:14px 0 22px;padding:16px 14px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.mmap-root{display:table;margin:0 auto;background:var(--accent);color:var(--panel);font-weight:700;border-radius:12px;padding:8px 18px;font-size:17px}
+.mmap-trunk{width:2px;height:16px;background:var(--line);margin:0 auto}
+.mmap-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;border-top:2px solid var(--line);padding-top:14px}
+.br{--h:150;position:relative;border:1px solid var(--line);border-top:4px solid hsl(var(--h) 45% 45%);border-radius:12px;padding:10px 12px 8px;background:hsl(var(--h) 40% 50% / .06)}
+.br::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:14px;background:var(--line)}
+.br:nth-child(5n+2){--h:212}.br:nth-child(5n+3){--h:28}.br:nth-child(5n+4){--h:280}.br:nth-child(5n+5){--h:350}
+.br-h{font-weight:700;font-size:16px;margin-bottom:6px;color:hsl(var(--h) 45% 40%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .br-h{color:hsl(var(--h) 50% 68%)}}
+.n2{margin:8px 0 4px}
+.n2-h{display:inline-block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.n2 ul{list-style:none;margin:0;padding:0 0 0 10px;border-left:2px solid hsl(var(--h) 40% 50% / .35)}
+.n2 li{position:relative;margin:3px 0;padding-left:10px;font-size:15px;line-height:1.45;max-width:none}
+.n2 li::before{content:"";position:absolute;left:-10px;top:.72em;width:12px;border-top:2px solid hsl(var(--h) 40% 50% / .35)}
+.n2 li.redir{color:var(--muted);font-style:italic}
+.n2 li.warn{font-weight:600;color:hsl(0 60% 45%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n2 li.warn{color:hsl(0 70% 72%)}}
+.n2.leaf{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0}
+.chips button{font:13.5px/1.3 inherit;font-family:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer}
+.chips button:hover{border-color:hsl(var(--h) 45% 45%)}
+.chips button.ok{background:var(--accent-soft)}
+.n2 li.chipline{padding-left:0}.n2 li.chipline::before{display:none}
+.sheet{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line);border-radius:8px}
+table.sh{border-collapse:collapse;font-size:13px;min-width:100%;background:#fff;color:#202124}
+table.sh th{background:#E8DFF0;font-weight:600;text-align:left;padding:6px 8px;border:1px solid #c9c9c9;white-space:nowrap;vertical-align:bottom;line-height:1.3}
+table.sh td{padding:7px 8px;border:1px solid #d9d9d9;white-space:nowrap;position:relative}
+table.sh .rn{background:#f1f3f4;color:#5f6368;text-align:center;width:34px;font-weight:400}
+table.sh td.c-green{background:#d9ead3}table.sh td.c-yel{background:#fff2cc}table.sh td.c-grey{background:#d9d9d9}
+table.sh td.c-redfill{background:#f4cccc}table.sh td.c-red{background:#ea9999}table.sh td.c-blue{background:#cfe2f3}
+table.sh td.c-g{background:#93c47d}table.sh td.c-r{background:#e06666}
+table.sh tr.blue td{border-bottom:3px solid #1155cc}
+table.sh td.hl{outline:2px solid #d93025;outline-offset:-2px}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d93025;color:#fff;font:700 11px/1 system-ui,sans-serif;margin-right:6px;vertical-align:1px}
+ol.pins{list-style:none;counter-reset:p;padding-left:0;margin:8px 0 18px}
+ol.pins li{counter-increment:p;position:relative;padding-left:28px;margin:6px 0}
+ol.pins li::before{content:counter(p);position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:50%;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center}
+img.shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0 18px}
+img.shot.narrow{max-width:360px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
+</style></head>
+<body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="onboarding.html" class="active">Онбординг</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html">RAD</a><a href="al.html">AL</a><a href="table.html">Таблица</a></nav></header>
+<div class="wrap"><aside><div class="toc-title">Содержание</div><div class="toc">
+<ul>
+<li><a href="#шаг-1-пойми-кто-мы-и-зачем-ты-нужен">Шаг 1. Пойми, кто мы и зачем ты нужен</a><ul>
+<li><a href="#кто-мы">Кто мы</a></li>
+<li><a href="#четыре-проекта">Четыре проекта</a></li>
+<li><a href="#твой-рабочий-цикл">Твой рабочий цикл</a></li>
+</ul>
+</li>
+<li><a href="#шаг-2-подготовь-аккаунты">Шаг 2. Подготовь аккаунты</a><ul>
+<li><a href="#аккаунт-с-которого-пишешь">Аккаунт, с которого пишешь</a></li>
+<li><a href="#не-показывай-что-прочитал">Не показывай, что прочитал</a></li>
+</ul>
+</li>
+<li><a href="#шаг-3-разберись-с-чатом-команды">Шаг 3. Разберись с чатом команды</a><ul>
+<li><a href="#треды-чата">Треды чата</a></li>
+<li><a href="#боты-проектов">Боты проектов</a></li>
+</ul>
+</li>
+<li><a href="#шаг-4-выбери-проект">Шаг 4. Выбери проект</a><ul>
+<li><a href="#кто-куда-идёт">Кто куда идёт</a></li>
+</ul>
+</li>
+<li><a href="#шаг-5-найди-лида">Шаг 5. Найди лида</a><ul>
+<li><a href="#способы-поиска">Способы поиска</a></li>
+<li><a href="#как-работать">Как работать</a></li>
+</ul>
+</li>
+<li><a href="#шаг-6-проверь-профиль">Шаг 6. Проверь профиль</a><ul>
+<li><a href="#где-найти-данные-в-профиле">Где найти данные в профиле</a></li>
+<li><a href="#как-посчитать-просмотры-и-лайки">Как посчитать просмотры и лайки</a></li>
+<li><a href="#как-оценить-аудиторию">Как оценить аудиторию</a></li>
+<li><a href="#что-продюсеры-чаще-всего-поправляют">Что продюсеры чаще всего поправляют</a></li>
+</ul>
+</li>
+<li><a href="#шаг-7-найди-личный-контакт">Шаг 7. Найди личный контакт</a><ul>
+<li><a href="#куда-писать-в-первую-очередь">Куда писать в первую очередь</a></li>
+<li><a href="#как-найти-личный-telegram">Как найти личный Telegram</a></li>
+</ul>
+</li>
+<li><a href="#шаг-8-занеси-лида-в-таблицу">Шаг 8. Занеси лида в таблицу</a><ul>
+<li><a href="#порядок-действий-с-одним-лидом">Порядок действий с одним лидом</a></li>
+<li><a href="#ссылка-дубль-и-контакты">Ссылка, дубль и контакты</a></li>
+<li><a href="#цвета-и-балл">Цвета и балл</a></li>
+<li><a href="#статус-и-синяя-линия">Статус и синяя линия</a></li>
+</ul>
+</li>
+<li><a href="#шаг-9-дождись-оценки-продюсеров">Шаг 9. Дождись оценки продюсеров</a><ul>
+<li><a href="#что-значит-цвет">Что значит цвет</a></li>
+<li><a href="#сверки-таблицы">Сверки таблицы</a></li>
+</ul>
+</li>
+<li><a href="#шаг-10-напиши-лиду">Шаг 10. Напиши лиду</a><ul>
+<li><a href="#правила-первого-сообщения">Правила первого сообщения</a></li>
+</ul>
+</li>
+<li><a href="#шаг-11-веди-диалог-до-созвона">Шаг 11. Веди диалог до созвона</a><ul>
+<li><a href="#лид-ответил">Лид ответил</a></li>
+<li><a href="#не-теряй-ни-одного-ответившего">Не теряй ни одного ответившего</a></li>
+</ul>
+</li>
+<li><a href="#шаг-12-назначь-созвон">Шаг 12. Назначь созвон</a><ul>
+<li><a href="#схема">Схема</a></li>
+<li><a href="#формат-сообщения-в-назначенные-созвоны">Формат сообщения в «Назначенные созвоны»</a></li>
+<li><a href="#как-создать-ссылку-в-телемосте">Как создать ссылку в Телемосте</a></li>
+</ul>
+</li>
+<li><a href="#шаг-13-отчитайся">Шаг 13. Отчитайся</a><ul>
+<li><a href="#как-считается-работа-и-оплата">Как считается работа и оплата</a></li>
+<li><a href="#держи-отчёт-в-порядке">Держи отчёт в порядке</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside><main><h1 id="онбординг-как-мы-работаем">Онбординг: как мы работаем</h1>
+<p class="updated">Для новичков отдела трафика, обновлено 17.12.2026</p>
+
+<p>Здесь всё, что общее для всех проектов: кто мы, как устроен чат, как искать и проверять лидов, как работать с таблицей, писать, вести диалог, назначать созвон и отчитываться. Что искать в конкретном проекте и какие шаблоны отправлять — в гайде проекта: <a href="tnl.html">TNL</a>, <a href="mir.html">MIR</a>, <a href="rad.html">RAD</a>, <a href="al.html">AL</a>.</p>
+<p>Проходи шаги по порядку. Потом возвращайся к нужному через карту.</p>
+<div class="mm"><div class="mm-root">Онбординг: путь одного лида</div><p class="mm-hint">Карта гайда: шаги по порядку. Нажми на шаг или пункт — откроется нужный раздел.</p><ol><li class="step"><span class="num">1</span><a class="st" href="#шаг-1-пойми-кто-мы-и-зачем-ты-нужен">Пойми, кто мы и зачем ты нужен</a><div class="leaves"><a href="#кто-мы">Кто мы</a><a href="#четыре-проекта">Четыре проекта</a><a href="#твой-рабочий-цикл">Твой рабочий цикл</a></div></li><li class="step"><span class="num">2</span><a class="st" href="#шаг-2-подготовь-аккаунты">Подготовь аккаунты</a><div class="leaves"><a href="#аккаунт-с-которого-пишешь">Аккаунт, с которого пишешь</a><a href="#не-показывай-что-прочитал">Не показывай, что прочитал</a></div></li><li class="step"><span class="num">3</span><a class="st" href="#шаг-3-разберись-с-чатом-команды">Разберись с чатом команды</a><div class="leaves"><a href="#треды-чата">Треды чата</a><a href="#боты-проектов">Боты проектов</a></div></li><li class="step"><span class="num">4</span><a class="st" href="#шаг-4-выбери-проект">Выбери проект</a><div class="leaves"><a href="#кто-куда-идёт">Кто куда идёт</a></div></li><li class="step"><span class="num">5</span><a class="st" href="#шаг-5-найди-лида">Найди лида</a><div class="leaves"><a href="#способы-поиска">Способы поиска</a><a href="#как-работать">Как работать</a></div></li><li class="step"><span class="num">6</span><a class="st" href="#шаг-6-проверь-профиль">Проверь профиль</a><div class="leaves"><a href="#где-найти-данные-в-профиле">Где найти данные в профиле</a><a href="#как-посчитать-просмотры-и-лайки">Как посчитать просмотры и лайки</a><a href="#как-оценить-аудиторию">Как оценить аудиторию</a><a href="#что-продюсеры-чаще-всего-поправляют">Что продюсеры чаще всего поправляют</a></div></li><li class="step"><span class="num">7</span><a class="st" href="#шаг-7-найди-личный-контакт">Найди личный контакт</a><div class="leaves"><a href="#куда-писать-в-первую-очередь">Куда писать в первую очередь</a><a href="#как-найти-личный-telegram">Как найти личный Telegram</a></div></li><li class="step"><span class="num">8</span><a class="st" href="#шаг-8-занеси-лида-в-таблицу">Занеси лида в таблицу</a><div class="leaves"><a href="#порядок-действий-с-одним-лидом">Порядок действий с одним лидом</a><a href="#ссылка-дубль-и-контакты">Ссылка, дубль и контакты</a><a href="#цвета-и-балл">Цвета и балл</a><a href="#статус-и-синяя-линия">Статус и синяя линия</a></div></li><li class="step"><span class="num">9</span><a class="st" href="#шаг-9-дождись-оценки-продюсеров">Дождись оценки продюсеров</a><div class="leaves"><a href="#что-значит-цвет">Что значит цвет</a><a href="#сверки-таблицы">Сверки таблицы</a></div></li><li class="step"><span class="num">10</span><a class="st" href="#шаг-10-напиши-лиду">Напиши лиду</a><div class="leaves"><a href="#правила-первого-сообщения">Правила первого сообщения</a></div></li><li class="step"><span class="num">11</span><a class="st" href="#шаг-11-веди-диалог-до-созвона">Веди диалог до созвона</a><div class="leaves"><a href="#лид-ответил">Лид ответил</a><a href="#не-теряй-ни-одного-ответившего">Не теряй ни одного ответившего</a></div></li><li class="step"><span class="num">12</span><a class="st" href="#шаг-12-назначь-созвон">Назначь созвон</a><div class="leaves"><a href="#схема">Схема</a><a href="#формат-сообщения-в-назначенные-созвоны">Формат сообщения в «Назначенные созвоны»</a><a href="#как-создать-ссылку-в-телемосте">Как создать ссылку в Телемосте</a></div></li><li class="step"><span class="num">13</span><a class="st" href="#шаг-13-отчитайся">Отчитайся</a><div class="leaves"><a href="#как-считается-работа-и-оплата">Как считается работа и оплата</a><a href="#держи-отчёт-в-порядке">Держи отчёт в порядке</a></div></li></ol></div>
+<div class="tools"><button type="button" data-open="1">Развернуть всё</button><button type="button" data-open="0">Свернуть всё</button></div><details class="sec" id="шаг-1-пойми-кто-мы-и-зачем-ты-нужен"><summary><h2>Шаг 1. Пойми, кто мы и зачем ты нужен</h2><span class="stepnum">1 из 13</span></summary><div class="body">
+<details class="sub" id="кто-мы"><summary><h3>Кто мы</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Продюсерское объединение</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Что мы умеем</div><div class="n2"><ul><li>Брать человека с аудиторией в интернете и делать на этой аудитории деньги</li></ul></div><div class="n2"><ul><li>Просмотры Reels и Telegram-каналов — пыль, пока аудитории ничего не продали. Мы знаем, как продать</li></ul></div></section><section class="br"><div class="br-h">Кто нам нужен</div><div class="n2"><ul><li>Человек с конкретным навыком или увлечением, которое может приносить деньги и ему, и его подписчикам</li></ul></div><div class="n2"><ul><li>Этому навыку можно быстро научить: за 2–4 недели, а не за годы. Программист на Python — не наш, человек с вендинговыми автоматами — наш</li></ul></div><div class="n2"><ul><li>Креатив поощряется: даже мастер воздушных шаров с аудиторией может быть нашим</li></ul></div><div class="n2"><ul><li>Без живой аудитории — не нужен, каким бы классным ни был навык. Мы не нагоняем аудиторию, мы работаем с ней</li></ul></div></section><section class="br"><div class="br-h">Почему это важно тебе</div><div class="n2"><ul><li>От качества твоих лидов зависит, сколько ты заработаешь</li></ul></div><div class="n2"><ul><li>Лид без аудитории даст нулевой запуск. Лучше меньше, но качественных</li></ul></div></section></div></div>
+</div></details><details class="sub" id="четыре-проекта"><summary><h3>Четыре проекта</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Проекты</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">TNL</div><div class="n2"><ul><li>Эксперты и блогеры для запусков продюсерского центра TNL. Продюсер — Никита</li></ul></div><div class="n2"><ul><li><a href="tnl.html">Гайд TNL</a></li></ul></div></section><section class="br"><div class="br-h">MIR</div><div class="n2"><ul><li>Эксперты СНГ 10 000–49 999 для запусков Радмира</li></ul></div><div class="n2"><ul><li><a href="mir.html">Гайд MIR</a></li></ul></div></section><section class="br"><div class="br-h">RAD</div><div class="n2"><ul><li>Блогеры СНГ 50 000–199 999 с мужской аудиторией для трейдинг-проекта Паши. Созвон проводит Радмир</li></ul></div><div class="n2"><ul><li><a href="rad.html">Гайд RAD</a></li></ul></div></section><section class="br"><div class="br-h">AL</div><div class="n2"><ul><li>Компании в США: бассейны во Флориде, камины в Техасе. Ведёт Алексей</li></ul></div><div class="n2"><ul><li><a href="al.html">Гайд AL</a></li></ul></div></section></div></div>
+</div></details><details class="sub" id="твой-рабочий-цикл"><summary><h3>Твой рабочий цикл</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Один лид от начала до конца</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Найти</div><div class="n2"><ul><li>Шаги 5–7: найти профиль, проверить, найти личный контакт</li></ul></div></section><section class="br"><div class="br-h">Занести</div><div class="n2"><ul><li>Шаг 8: строка в таблице, статус «Новый»</li></ul></div></section><section class="br"><div class="br-h">Дождаться оценки</div><div class="n2"><ul><li>Шаг 9: зелёный или оранжевый — пишем, красный — нет</li></ul></div></section><section class="br"><div class="br-h">Написать и вести диалог</div><div class="n2"><ul><li>Шаги 10–11: шаблон проекта, статус «Отправлено», скриншот в отчёт</li></ul></div></section><section class="br"><div class="br-h">Созвон</div><div class="n2"><ul><li>Шаг 12: время, ссылка, сообщение в «Назначенные созвоны»</li></ul></div></section><section class="br"><div class="br-h">Отчёт</div><div class="n2"><ul><li>Шаг 13: как считается работа</li></ul></div></section></div></div>
+<p>Темп: за один час можно найти 10–15 лидов. Руководитель ставит план на день в «Переговорке» — следи за ним.</p>
+</div></details><a class="next" href="#шаг-2-подготовь-аккаунты">Дальше: Шаг 2. Подготовь аккаунты →</a></div></details><details class="sec" id="шаг-2-подготовь-аккаунты"><summary><h2>Шаг 2. Подготовь аккаунты</h2><span class="stepnum">2 из 13</span></summary><div class="body">
+<details class="sub" id="аккаунт-с-которого-пишешь"><summary><h3>Аккаунт, с которого пишешь</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Аккаунт для переписки</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Профиль</div><div class="n2"><ul><li>Сделай Telegram деловым: убери музыку, вызывающее описание и всё, что может напрячь</li></ul></div><div class="n2"><ul><li>Закрой личный Instagram, чтобы лид не видел твои фото и личную информацию</li></ul></div><div class="n2"><ul><li>Ник и фото не меняй: Telegram пишет собеседнику «поменял аватарку 1–3 дня назад», и тебя примут за скамера</li></ul></div></section><section class="br"><div class="br-h">Лучше всего</div><div class="n2"><ul><li>Аккаунт с настоящим фото и именем, например твинк друга: процент ответов в разы выше</li></ul></div><div class="n2"><ul><li>Покупные аккаунты почти всегда плохие</li></ul></div></section><section class="br"><div class="br-h">Если аккаунт выдал руководитель</div><div class="n2"><ul><li>Подключай по инструкции, которую он даст. Для некоторых аккаунтов нужен VPN определённой страны</li></ul></div><div class="n2"><ul><li>Ты несёшь за аккаунт личную ответственность</li></ul></div></section><section class="br"><div class="br-h">Бан или не можешь писать</div><div class="n2"><ul><li>Сразу пиши в «Переговорку»: решим вместе, руководитель или продюсер напишет лиду сам</li></ul></div></section></div></div>
+</div></details><details class="sub" id="не-показывай-что-прочитал"><summary><h3>Не показывай, что прочитал</h3></summary><div class="body">
+<p>Когда лид ответил, не открывай чат сразу. Зажми чат пальцем на телефоне: сообщение откроется в режиме просмотра, а собеседник не увидит, что ты прочитал. Так ты успеешь спросить, что ответить, и не будешь выглядеть так, будто прочитал и молчишь 12 часов.</p>
+</div></details><a class="next" href="#шаг-3-разберись-с-чатом-команды">Дальше: Шаг 3. Разберись с чатом команды →</a></div></details><details class="sec" id="шаг-3-разберись-с-чатом-команды"><summary><h2>Шаг 3. Разберись с чатом команды</h2><span class="stepnum">3 из 13</span></summary><div class="body">
+<details class="sub" id="треды-чата"><summary><h3>Треды чата</h3></summary><div class="body">
+<p>Всё общение — в треде по теме. В личку руководителю без нужды не пиши: в конце периода он смотрит активность и вопросы по чату, всё должно быть в одном месте.</p>
+<div class="mmap"><div class="mmap-root">Чат «Отдел трафика»</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">База знаний</div><div class="n2"><ul><li>Важные правила, ссылка на сайт с гайдами, презентация для блогеров</li></ul></div><div class="n2"><ul><li>Читай всё, что там появляется</li></ul></div></section><section class="br"><div class="br-h">Таблица лидов</div><div class="n2"><ul><li>Ссылка на таблицу и сверки руководителя: что исправить, кого больше не брать</li></ul></div><div class="n2"><ul><li>Читай каждую сверку</li></ul></div></section><section class="br"><div class="br-h">Переговорка</div><div class="n2"><ul><li>Все вопросы по лидам всех проектов</li></ul></div><div class="n2"><ul><li>Ответ лида: скриншоты переписки + ссылки на его соцсети, чтобы ответ был персональным</li></ul></div></section><section class="br"><div class="br-h">Назначенные созвоны</div><div class="n2"><ul><li>Свободное время продюсеров: бот публикует слоты каждый день</li></ul></div><div class="n2"><ul><li>Сюда — одно сообщение о каждом назначенном созвоне (шаг 12)</li></ul></div></section><section class="br"><div class="br-h">Получение ссылки на зум</div><div class="n2"><ul><li>Только здесь бот проекта создаёт ссылку на Zoom</li></ul></div></section><section class="br"><div class="br-h">Отчёты «Твоё имя»</div><div class="n2"><ul><li>Твой личный чат отчётности: скриншоты первых сообщений (шаг 13)</li></ul></div></section><section class="br"><div class="br-h">Оплаты/трекинг</div><div class="n2"><ul><li>Как считается работа и когда расчёт</li></ul></div></section><section class="br"><div class="br-h">ГС Никиты для диалога</div><div class="n2"><ul><li>Готовые голосовые Никиты, которые можно переслать лиду</li></ul></div><div class="n2"><ul><li class="warn">Ничего не пиши в этот тред</li></ul></div></section><section class="br"><div class="br-h">Шаблоны сообщений</div><div class="n2"><ul><li class="warn">Закрыт. Шаблоны теперь в гайде каждого проекта</li></ul></div></section></div></div>
+</div></details><details class="sub" id="боты-проектов"><summary><h3>Боты проектов</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Боты</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Какой бот</div><div class="n2"><ul><li>Лид TNL — @tnl_prod_bot</li></ul></div><div class="n2"><ul><li>Лид MIR — @mir_prod_bot</li></ul></div><div class="n2"><ul><li>Лид RAD — @rad_prod_bot</li></ul></div><div class="n2"><ul><li>Лид AL — @all_prod_bot</li></ul></div><div class="n2"><ul><li class="warn">У ботов разные базы знаний: тегнешь не того — получишь неверный ответ</li></ul></div></section><section class="br"><div class="br-h">Как спросить</div><div class="n2"><ul><li>Тегни бота и приложи скриншоты переписки с лидом (до трёх, если диалог длинный)</li></ul></div><div class="n2"><ul><li>Можно спросить словами: «скинь кейсы», «скинь наш оффер», «работаем ли по договору»</li></ul></div><div class="n2"><ul><li>Вместо текста бот может прислать голосовое Никиты — перешли его лиду</li></ul></div><div class="n2"><ul><li>Не нравится ответ — «Сгенерировать снова»</li></ul></div></section><section class="br"><div class="br-h">Важно</div><div class="n2"><ul><li>Ответ бота — не Ctrl+C, Ctrl+V. Читай и подстраивай под лида: не предлагай запуск по химии человеку из ИИ-ниши</li></ul></div><div class="n2"><ul><li>Бот может согласиться с лидом там, где соглашаться нельзя. Думай сам: если лид запутался, спокойно объясни и веди на созвон</li></ul></div><div class="n2"><ul><li>Бот хранит факты о нас: кейсы, опыт. Опирайся на них и не выдумывай свои</li></ul></div></section></div></div>
+</div></details><a class="next" href="#шаг-4-выбери-проект">Дальше: Шаг 4. Выбери проект →</a></div></details><details class="sec" id="шаг-4-выбери-проект"><summary><h2>Шаг 4. Выбери проект</h2><span class="stepnum">4 из 13</span></summary><div class="body">
+<details class="sub" id="кто-куда-идёт"><summary><h3>Кто куда идёт</h3></summary><div class="body">
+<p>Ты сам решаешь, в какой проект отдать лида: у тебя есть критерии каждого. Сначала смотри рынок, потом подписчиков. Ниши у проектов могут совпадать.</p>
+<div class="route"><p><strong>Какой проект выбрать.</strong> Сначала смотри рынок, потом подписчики. Ниши у проектов могут совпадать: проект решают рынок и цифры.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>Рынок</th>
+<th>Подписчики</th>
+<th>Проект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Любой блогер или эксперт</td>
+<td>Иностран, РУ в иностран</td>
+<td>по минимумам гайда TNL</td>
+<td><strong>TNL</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>10 000 – 49 999</td>
+<td><strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Эксперт: учит навыку или профессии</td>
+<td>СНГ</td>
+<td>от 50 000</td>
+<td><strong>TNL</strong>, если проходит минимумы TNL для СНГ, иначе <strong>MIR</strong></td>
+</tr>
+<tr>
+<td>Блогер без навыка: авто, пацанские блоги, лакшери, темщики</td>
+<td>СНГ</td>
+<td>50 000 – 199 999</td>
+<td><strong>RAD</strong></td>
+</tr>
+<tr>
+<td>Любой блогер</td>
+<td>СНГ</td>
+<td>от 200 000</td>
+<td><strong>TNL</strong>, если проходит минимумы TNL для СНГ, иначе <strong>RAD</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Минимумы TNL для СНГ: средние просмотры от 40 000, лучшее видео от 700 000, лайки от 400, последний пост не старше 2 недель, не сфера услуг. Меньше этих подписчиков в СНГ не берём. MIR и RAD — только СНГ.</p></div>
+<p>Проект выбираешь в таблице в столбце «Кому идёт лид?». От него зависят балл и серые столбцы. Проект лида мог измениться после сверки: перед рассылкой проверь, какой проект стоит в строке сейчас.</p>
+</div></details><a class="next" href="#шаг-5-найди-лида">Дальше: Шаг 5. Найди лида →</a></div></details><details class="sec" id="шаг-5-найди-лида"><summary><h2>Шаг 5. Найди лида</h2><span class="stepnum">5 из 13</span></summary><div class="body">
+<p>Для TNL, MIR и RAD работаем в Instagram и Telegram. Как искать компании AL — в <a href="al.html">гайде AL</a>. Запросы под каждый проект — в гайде проекта, раздел «Примеры запросов».</p>
+<details class="sub" id="способы-поиска"><summary><h3>Способы поиска</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Где искать</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">1. Поиск по словам</div><div class="n2"><ul><li>Введи запрос из гайда проекта и открой вкладки с аккаунтами и Reels</li></ul></div><div class="n2"><ul><li>Меняй запросы: город, страна, синонимы. Так найдёшь тех, кого не нашли другие</li></ul></div></section><section class="br"><div class="br-h">2. Хештеги</div><div class="n2"><ul><li>То же слово с решёткой, например #егэматематика. Смотри популярные публикации</li></ul></div></section><section class="br"><div class="br-h">3. Лента Reels</div><div class="n2"><ul><li>Смотри и лайкай видео по нише — Instagram начнёт показывать похожих авторов</li></ul></div></section><section class="br"><div class="br-h">4. Похожие аккаунты</div><div class="n2"><ul><li>На странице подходящего блогера нажми кнопку с человечком справа от «Message». Это самый быстрый способ</li></ul></div></section><section class="br"><div class="br-h">5. Похожие на зелёного лида</div><div class="n2"><ul><li>Открой лида, которого продюсеры отметили зелёным, и листай блок «Suggested for you»</li></ul></div><div class="n2"><ul><li>Через пару переходов подборка сбивается — вернись в профиль зелёного лида и начни снова</li></ul></div></section><section class="br"><div class="br-h">6. Комментарии крупных блогеров</div><div class="n2"><ul><li>У крупного блогера смотри, кто из коллег комментирует и на кого он подписан</li></ul></div><div class="n2"><ul><li>Много экспертов в комментариях у Тимочко, Гребенюка и Хартмана: mikhail.timochko, grebenuk.m</li></ul></div></section><section class="br"><div class="br-h">7. Бесплатные лиды</div><div class="n2"><ul><li>Руководитель иногда кидает в «Переговорку» «Фри лид» — кто первый взял, того и лид</li></ul></div></section></div></div>
+<p>Похожие на зелёного лида: кнопка с человечком справа от «Message».</p>
+<p><img class="shot narrow" src="img/similar-accounts.jpg" alt="Кнопка с человечком в профиле Instagram открывает похожие аккаунты"></p>
+</div></details><details class="sub" id="как-работать"><summary><h3>Как работать</h3></summary><div class="body">
+<ul>
+<li>Работай по одной нише за раз: нашёл профиль, проверил, занёс в таблицу.</li>
+<li>Перед добавлением проверь, нет ли человека в таблице: столбец «Дубль».</li>
+<li>Пишем только своим лидам — тем, кого нашёл ты.</li>
+</ul>
+</div></details><a class="next" href="#шаг-6-проверь-профиль">Дальше: Шаг 6. Проверь профиль →</a></div></details><details class="sec" id="шаг-6-проверь-профиль"><summary><h2>Шаг 6. Проверь профиль</h2><span class="stepnum">6 из 13</span></summary><div class="body">
+<p>Сверь профиль с минимумами своего проекта из его гайда. Не проходит — иди к следующему.</p>
+<details class="sub" id="где-найти-данные-в-профиле"><summary><h3>Где найти данные в профиле</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Данные профиля</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Цифры</div><div class="n2"><ul><li>Подписчики — вверху профиля</li></ul></div><div class="n2"><ul><li>Просмотры — вкладка Reels, число на обложке каждого видео</li></ul></div><div class="n2"><ul><li>Лайки — под каждым видео</li></ul></div><div class="n2"><ul><li>Последний пост — дата последней публикации в Instagram, Telegram-канале, на YouTube и в других соцсетях</li></ul></div></section><section class="br"><div class="br-h">Продукт</div><div class="n2"><ul><li>Шапка профиля, ссылка в шапке, закреплённые посты, сторис</li></ul></div><div class="n2"><ul><li>Закреплённые сообщения в Telegram-канале: с вероятностью 90% там вся информация о человеке</li></ul></div></section><section class="br"><div class="br-h">Соцсети и контакты</div><div class="n2"><ul><li>Описание профиля и страница по ссылке в нём</li></ul></div><div class="n2"><ul><li>Кнопка связи, описание YouTube-канала</li></ul></div></section></div></div>
+</div></details><details class="sub" id="как-посчитать-просмотры-и-лайки"><summary><h3>Как посчитать просмотры и лайки</h3></summary><div class="body">
+<ul>
+<li><strong>Средние просмотры:</strong> сложи просмотры последних 10 видео без закреплённых и раздели на 10. Сумма 180 000 даёт среднее 18 000.</li>
+<li><strong>Лайки:</strong> посмотри, сколько обычно набирают последние 10 видео без закреплённых, и выбери вариант: до 200, 200–400, 400–500, 500–600 или больше 600. Пролистай 10–15 роликов честно: бывает, что на деле там 10–15 лайков.</li>
+<li><strong>Лайки скрыты:</strong> оцени по комментариям и напиши об этом в «Комментарии».</li>
+</ul>
+</div></details><details class="sub" id="как-оценить-аудиторию"><summary><h3>Как оценить аудиторию</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Аудитория</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Главное</div><div class="n2"><ul><li>Аудитория — главный критерий. 3000 живых подписчиков лучше, чем 100 000 мёртвых</li></ul></div><div class="n2"><ul><li>Открой 5–10 последних постов и прочитай комментарии: есть ли живая реакция, вопросы</li></ul></div></section><section class="br"><div class="br-h">Кто в аудитории</div><div class="n2"><ul><li>Хотят освоить профессию — пишут, что хотят научиться и зарабатывать так же. Лучший вариант</li></ul></div><div class="n2"><ul><li>Клиенты его услуг — спрашивают цену и как записаться</li></ul></div><div class="n2"><ul><li>Развлекательная — шутят и обсуждают что угодно, кроме темы</li></ul></div><div class="n2"><ul><li>Смешанная — всё вместе</li></ul></div></section><section class="br"><div class="br-h">Признаки накрутки</div><div class="n2"><ul><li>Подписчиков много, а просмотров в десятки раз меньше: 100 000 подписчиков и 500 просмотров</li></ul></div><div class="n2"><ul><li>Одинаковые комментарии или только эмодзи от пустых аккаунтов</li></ul></div><div class="n2"><ul><li>Видишь такое — напиши в «Комментарии» «похоже на накрутку»</li></ul></div></section></div></div>
+</div></details><details class="sub" id="что-продюсеры-чаще-всего-поправляют"><summary><h3>Что продюсеры чаще всего поправляют</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Частые ошибки в лидах</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Контакты</div><div class="n2"><ul><li>В «Telegram / Другой контакт» — личный контакт, а не канал. Канал — это «Другая соцсеть». Самая частая ошибка</li></ul></div><div class="n2"><ul><li>Копируй все соцсети из описания профиля, включая ВК и Telegram-канал</li></ul></div><div class="n2"><ul><li>Ссылка на Instagram с «хвостом» после «?» — балл 0</li></ul></div></section><section class="br"><div class="br-h">Продукт</div><div class="n2"><ul><li>Продукт — это курс, наставничество, вебинар, обучение</li></ul></div><div class="n2"><ul><li>Сообщество или ученики, которых он просто учит предмету, — это не продукт</li></ul></div></section><section class="br"><div class="br-h">Кто не наш</div><div class="n2"><ul><li>Работает в чужой онлайн-школе, строит большую школу или сам продюсер</li></ul></div><div class="n2"><ul><li>Только начинает, аудитории мало</li></ul></div><div class="n2"><ul><li>Читает с суфлёра на камеру: на такого не подпишутся</li></ul></div><div class="n2"><ul><li>ИИ-мультики: это демонстрация результата, а не блогер</li></ul></div><div class="n2"><ul><li>Контент на украинском: это не Иностран и не СНГ, скипаем</li></ul></div></section><section class="br"><div class="br-h">Женщины</div><div class="n2"><ul><li>Требования выше: нужны сильная аудитория, просмотры и харизма</li></ul></div><div class="n2"><ul><li>Часто подписчики смотрят лайфстайл, а не экспертный контент</li></ul></div></section><section class="br"><div class="br-h">Сомнения</div><div class="n2"><ul><li>Слабый Instagram может вытянуть живой Telegram-канал — напиши об этом в комментарии</li></ul></div><div class="n2"><ul><li>Спорный лид без изюминки с баллом 0 — в 80% случаев красный. Лучше сразу скипать</li></ul></div><div class="n2"><ul><li>Сомневаешься — добавь и напиши сомнение в «Комментарии»</li></ul></div></section></div></div>
+</div></details><a class="next" href="#шаг-7-найди-личный-контакт">Дальше: Шаг 7. Найди личный контакт →</a></div></details><details class="sec" id="шаг-7-найди-личный-контакт"><summary><h2>Шаг 7. Найди личный контакт</h2><span class="stepnum">7 из 13</span></summary><div class="body">
+<p>Писать лиду в основной аккаунт, где миллион сообщений, почти бесполезно. Ищи личный контакт: в Telegram отвечают в разы чаще, чем в Instagram.</p>
+<details class="sub" id="куда-писать-в-первую-очередь"><summary><h3>Куда писать в первую очередь</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Приоритет каналов</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Русскоязычные</div><div class="n2"><ul><li>Telegram → Instagram</li></ul></div></section><section class="br"><div class="br-h">Иностранцы</div><div class="n2"><ul><li>WhatsApp → Facebook → Instagram</li></ul></div><div class="n2"><ul><li>Иностранцы почти не сидят в Telegram</li></ul></div></section><section class="br"><div class="br-h">AL (компании США)</div><div class="n2"><ul><li>WhatsApp → Facebook. В Facebook конверсия плохая</li></ul></div></section></div></div>
+</div></details><details class="sub" id="как-найти-личный-telegram"><summary><h3>Как найти личный Telegram</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Личный Telegram</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">1. Telegram-канал из шапки</div><div class="n2"><ul><li>Почти всегда в Instagram указан канал. Открой закреплённые сообщения или найди в канале слова «личка», «лс»</li></ul></div></section><section class="br"><div class="br-h">2. Ник</div><div class="n2"><ul><li>Скопируй ник из Instagram и найди его прямо в Telegram. В 90% случаев ник одинаковый</li></ul></div></section><section class="br"><div class="br-h">3. Личный профиль</div><div class="n2"><ul><li>У блогера бывает второй, личный Instagram: смотри, на кого он подписан. В его шапке или в ссылке (Taplink и похожие) часто есть Telegram</li></ul></div></section><section class="br"><div class="br-h">4. Поиск по фото и словам</div><div class="n2"><ul><li>Если ссылок мало, поищи человека по ключевым словам и по фото: находятся другие соцсети</li></ul></div></section><section class="br"><div class="br-h">Иностранцы</div><div class="n2"><ul><li>Ищи WhatsApp и Facebook в шапке профиля, по ссылке в шапке и на сайте</li></ul></div></section></div></div>
+</div></details><a class="next" href="#шаг-8-занеси-лида-в-таблицу">Дальше: Шаг 8. Занеси лида в таблицу →</a></div></details><details class="sec" id="шаг-8-занеси-лида-в-таблицу"><summary><h2>Шаг 8. Занеси лида в таблицу</h2><span class="stepnum">8 из 13</span></summary><div class="body">
+<p>Один человек — одна строка на листе «Контакты». Всегда начинай с первой пустой строки. Подробные правила таблицы — на странице <a href="table.html">Таблица</a>, что вписывать для конкретного проекта — в его гайде.</p>
+<details class="sub" id="порядок-действий-с-одним-лидом"><summary><h3>Порядок действий с одним лидом</h3></summary><div class="body">
+<ol>
+<li>Проверь минимумы проекта по его гайду. Не проходит — иди к следующему.</li>
+<li>Вставь короткую ссылку на профиль в первую пустую строку и посмотри на «Дубль». Красное «ДУБЛЬ» — очисти строку и ищи дальше.</li>
+<li>Заполни имя и контакты: все соцсети из описания профиля, личный Telegram или другой контакт. Впиши своё имя и дату.</li>
+<li>Выбери, кому идёт лид, рынок и нишу. Ненужные столбцы станут серыми — их не заполняй.</li>
+<li>Запиши цифры: подписчики, средние просмотры, лайки, лучшее видео, когда вышел последний пост.</li>
+<li>Заполни остальные белые столбцы: кто в аудитории, свой продукт, галочки, возраст.</li>
+<li>Поставь статус «Новый».</li>
+</ol>
+</div></details><details class="sub" id="ссылка-дубль-и-контакты"><summary><h3>Ссылка, дубль и контакты</h3></summary><div class="body">
+<div class="sheet"><table class="sh">
+<tr><th class="rn"></th><th>A<br>Instagram *</th><th>B<br>Другая соцсеть *</th><th>C<br>Дубль</th><th>D<br>Статус</th><th>E<br>Имя</th><th>F<br>Telegram / Другой контакт *</th><th>G<br>Ассистент *</th><th>H<br>Дата</th><th>I<br>Кому идёт лид? *</th></tr>
+<tr><td class="rn">520</td><td class="hl"><span class="pin">1</span>https://www.instagram.com/profil_lida</td><td><span class="pin">2</span>t.me/kanal_lida, youtube.com/@kanal_lida</td><td></td><td><span class="pin">5</span>Новый ▾</td><td>Илья</td><td class="hl"><span class="pin">3</span>@nik_lida</td><td><span class="pin">4</span>Иван</td><td>17.12.2026</td><td>TNL ▾</td></tr>
+<tr><td class="rn">521</td><td class="c-redfill hl">https://www.instagram.com/profil_lida?igsh=MXh5…</td><td></td><td class="c-redfill"><span class="pin">6</span>ДУБЛЬ</td><td>Новый ▾</td><td></td><td></td><td>Иван</td><td>17.12.2026</td><td></td></tr>
+</table></div>
+
+<ol class="pins">
+<li>Только ссылка на профиль: без «хвоста» после «?», не на пост, рилс или сторис.</li>
+<li>Все соцсети из описания профиля через запятую. Telegram-канал — сюда.</li>
+<li>Личный контакт: ник в Telegram, WhatsApp, Facebook. Не канал.</li>
+<li>Своё имя — всегда одинаково и с большой буквы, иначе твои лиды не соберутся в статистику.</li>
+<li>Статус: добавил — «Новый», написал — «Отправлено».</li>
+<li>Ссылка с «хвостом» — красная, балл 0, и из-за неё может не сработать проверка на дубли. «ДУБЛЬ» — человек уже есть в таблице: очисти свою строку.</li>
+</ol>
+
+</div></details><details class="sub" id="цвета-и-балл"><summary><h3>Цвета и балл</h3></summary><div class="body">
+<div class="sheet"><table class="sh">
+<tr><th class="rn"></th><th>P<br>Подписчики *</th><th>Q<br>Средние просмотры *</th><th>R<br>Лайки *</th><th>T<br>Последний пост *</th><th>W<br>Понимает английский</th><th>Y<br>Красивый внешний вид</th><th>AA<br>Балл</th><th>AD<br>Оценка лида</th></tr>
+<tr><td class="rn">522</td><td class="c-green"><span class="pin">1</span>120000</td><td class="c-green">55000</td><td class="c-yel"><span class="pin">2</span>400–500 ▾</td><td>До 2 недель ▾</td><td class="c-grey"><span class="pin">3</span></td><td>✓</td><td class="c-green"><span class="pin">6</span>75</td><td class="c-g"><span class="pin">7</span></td></tr>
+<tr><td class="rn">523</td><td class="c-redfill"><span class="pin">4</span>30000</td><td>8000</td><td>200–400 ▾</td><td class="c-redfill">Старше 1,5 месяца ▾</td><td class="c-grey"></td><td class="c-red"><span class="pin">5</span></td><td>0</td><td class="c-r"></td></tr>
+</table></div>
+
+<ol class="pins">
+<li>Зелёная ячейка — показатель в идеальном диапазоне.</li>
+<li>Жёлтые лайки — средние, минус 20 баллов.</li>
+<li>Серая ячейка — для этой строки не нужна. Пропусти.</li>
+<li>Красная заполненная — из-за неё балл 0: не пройден минимум проекта.</li>
+<li>Красная пустая — пропущено обязательное поле. Заполни.</li>
+<li>Балл считается сам, его не трогай. Подсказка для продюсеров, подгонять не нужно.</li>
+<li>Оценку лида ставят продюсеры цветом ячейки (шаг 9).</li>
+</ol>
+
+<p>Звёздочка * в заголовке — поле обязательное. «Субъективно» в заголовке — точного ответа нет, решай по гайду. Не уверен — не ставь галочку и напиши в комментарии.</p>
+</div></details><details class="sub" id="статус-и-синяя-линия"><summary><h3>Статус и синяя линия</h3></summary><div class="body">
+<div class="sheet"><table class="sh">
+<tr><th class="rn"></th><th>A<br>Instagram *</th><th>D<br>Статус</th><th>G<br>Ассистент *</th></tr>
+<tr><td class="rn">414</td><td>https://www.instagram.com/…</td><td>Новый ▾</td><td>Иван</td></tr>
+<tr class="blue"><td class="rn">415</td><td>https://www.instagram.com/…</td><td>Новый ▾</td><td>Иван</td></tr>
+<tr><td class="rn">416</td><td>https://www.instagram.com/…</td><td class="c-blue hl"><span class="pin">1</span>Отправлено ▾</td><td>Мария</td></tr>
+<tr><td class="rn">417</td><td>https://www.instagram.com/…</td><td class="hl"><span class="pin">2</span>Новый ▾</td><td>Мария</td></tr>
+</table></div>
+
+<ol class="pins">
+<li>Написал лиду — сразу меняй статус на «Отправлено». Ниже синей линии (после строки 415) это обязательно.</li>
+<li>«Новый» — лида добавил, но ещё не писал. Других вариантов статуса нет.</li>
+</ol>
+
+</div></details><a class="next" href="#шаг-9-дождись-оценки-продюсеров">Дальше: Шаг 9. Дождись оценки продюсеров →</a></div></details><details class="sec" id="шаг-9-дождись-оценки-продюсеров"><summary><h2>Шаг 9. Дождись оценки продюсеров</h2><span class="stepnum">9 из 13</span></summary><div class="body">
+<details class="sub" id="что-значит-цвет"><summary><h3>Что значит цвет</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Оценка лида</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Зелёный</div><div class="n2"><ul><li>Лид подходит. Пиши</li></ul></div></section><section class="br"><div class="br-h">Оранжевый</div><div class="n2"><ul><li>«Очень плохой зелёный»: можно писать</li></ul></div></section><section class="br"><div class="br-h">Красный</div><div class="n2"><ul><li>Лид не подходит. Не пишем</li></ul></div></section><section class="br"><div class="br-h">Комментарии</div><div class="n2"><ul><li>В «Фидбэк по лидам» и в «Комментарии» продюсеры оставляют вопросы и замечания. Читай их: так быстрее поймёшь, кого искать</li></ul></div></section></div></div>
+</div></details><details class="sub" id="сверки-таблицы"><summary><h3>Сверки таблицы</h3></summary><div class="body">
+<p>Руководитель регулярно проверяет таблицу и пишет итоги в тред «Таблица лидов»: что исправить, кого больше не брать, на что сделать упор. Читай каждую сверку и исправляй свои строки. Если считаешь, что лид незаслуженно получил красный, скинь профиль в «Переговорку».</p>
+</div></details><a class="next" href="#шаг-10-напиши-лиду">Дальше: Шаг 10. Напиши лиду →</a></div></details><details class="sec" id="шаг-10-напиши-лиду"><summary><h2>Шаг 10. Напиши лиду</h2><span class="stepnum">10 из 13</span></summary><div class="body">
+<details class="sub" id="правила-первого-сообщения"><summary><h3>Правила первого сообщения</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Первое сообщение</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Кому</div><div class="n2"><ul><li>Только своим лидам — тем, кого нашёл ты</li></ul></div><div class="n2"><ul><li>Только после зелёного или оранжевого цвета в «Оценке лида»</li></ul></div></section><section class="br"><div class="br-h">С чего</div><div class="n2"><ul><li>С личного аккаунта (шаг 2) в канал по приоритету (шаг 7)</li></ul></div></section><section class="br"><div class="br-h">Что</div><div class="n2"><ul><li>Шаблон из гайда проекта, раздел «С чего начинаем разговор / шаблоны»</li></ul></div><div class="n2"><ul><li>Замени слова КАПСОМ: настоящее имя, ниша, факт про блог</li></ul></div><div class="n2"><ul><li>Персонализируй: последний залетевший рилс, классная школа, сильный дизайн — то, что сам увидел</li></ul></div></section><section class="br"><div class="br-h">Как</div><div class="n2"><ul><li>Уникализируй: меняй слова местами, заменяй синонимами — чтобы не получить бан за одинаковые сообщения</li></ul></div></section><section class="br"><div class="br-h">Сразу после отправки</div><div class="n2"><ul><li>Статус в таблице → «Отправлено»</li></ul></div><div class="n2"><ul><li>Скриншот первого сообщения → в свой чат отчётов (шаг 13)</li></ul></div></section></div></div>
+</div></details><a class="next" href="#шаг-11-веди-диалог-до-созвона">Дальше: Шаг 11. Веди диалог до созвона →</a></div></details><details class="sec" id="шаг-11-веди-диалог-до-созвона"><summary><h2>Шаг 11. Веди диалог до созвона</h2><span class="stepnum">11 из 13</span></summary><div class="body">
+<details class="sub" id="лид-ответил"><summary><h3>Лид ответил</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Ответ лида</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Не спеши</div><div class="n2"><ul><li>Посмотри ответ в скрытом режиме (шаг 2)</li></ul></div></section><section class="br"><div class="br-h">Знаешь, что ответить</div><div class="n2"><ul><li>Отвечай сам по смыслу шаблонов и гайда проекта. Цель — созвон</li></ul></div></section><section class="br"><div class="br-h">Не знаешь</div><div class="n2"><ul><li>Тегни бота своего проекта со скриншотами переписки (шаг 3)</li></ul></div><div class="n2"><ul><li>Или кинь в «Переговорку» скриншоты + ссылки на соцсети лида</li></ul></div></section><section class="br"><div class="br-h">Нужен продюсер</div><div class="n2"><ul><li>Никита или Радмир могут записать голосовое — перешли его лиду</li></ul></div><div class="n2"><ul><li>Если пишешь от имени продюсера, сначала согласуй текст в «Переговорке»</li></ul></div></section><section class="br"><div class="br-h">Нельзя</div><div class="n2"><ul><li class="warn">Не выдумывай кейсы, цифры и условия. Не обещай доход</li></ul></div><div class="n2"><ul><li class="warn">Про условия и деньги: всё индивидуально, обсуждаем на созвоне</li></ul></div></section></div></div>
+</div></details><details class="sub" id="не-теряй-ни-одного-ответившего"><summary><h3>Не теряй ни одного ответившего</h3></summary><div class="body">
+<ul>
+<li>Лид, который тебе ответил и не отказал, — это твои деньги. Держи каждый такой диалог в голове.</li>
+<li>Не ответил на твой ответ — на следующий день напомни о себе одним коротким вопросом.</li>
+<li>Это B2B: переговоры неделю-две — норма. Люди не игнорируют, они просто в запаре и теряют сообщения. Наша задача — дожать, особенно зелёных лидов.</li>
+<li>Лид пропал после передачи продюсеру — напиши ему, что продюсер ему писал, и попроси ответить.</li>
+<li>Не можешь писать (бан, лимиты) — сразу в «Переговорку».</li>
+</ul>
+</div></details><a class="next" href="#шаг-12-назначь-созвон">Дальше: Шаг 12. Назначь созвон →</a></div></details><details class="sec" id="шаг-12-назначь-созвон"><summary><h2>Шаг 12. Назначь созвон</h2><span class="stepnum">12 из 13</span></summary><div class="body">
+<p>Созвоны проводят продюсеры: TNL — Никита, MIR и RAD — Радмир. Как договариваться о созвоне в AL — в <a href="al.html">гайде AL</a>.</p>
+<details class="sub" id="схема"><summary><h3>Схема</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Лид согласен на созвон</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">1. Время</div><div class="n2"><ul><li>Спроси, когда удобно, или сразу предложи: «Будет удобно завтра в 17:00 по МСК? У продюсера есть окошко»</li></ul></div><div class="n2"><ul><li>Сверь со свободным временем продюсера в «Назначенных созвонах». Время — по Москве</li></ul></div></section><section class="br"><div class="br-h">2. Площадка</div><div class="n2"><ul><li>Спроси, где удобно созвониться: Zoom, Телемост или Telegram</li></ul></div></section><section class="br"><div class="br-h">3а. Zoom</div><div class="n2"><ul><li>В треде «Получение ссылки на зум» напиши боту проекта: «@tnl_prod_bot создай зум на завтра 12 мск» (MIR — @mir_prod_bot, RAD — @rad_prod_bot)</li></ul></div><div class="n2"><ul><li>Бот пришлёт ссылку, ID и код. Скопируй сообщение целиком</li></ul></div><div class="n2"><ul><li>Лиду: «Вот ссылка на Zoom, продюсер зайдёт туда в назначенное время» + ссылка. «Если не хотите переходить по ссылкам, вот код для входа» + ID и код</li></ul></div></section><section class="br"><div class="br-h">3б. Телемост</div><div class="n2"><ul><li>Создай ссылку сам — инструкция ниже</li></ul></div><div class="n2"><ul><li>Лиду: «Вот ссылка на Телемост, продюсер зайдёт туда в назначенное время» + ссылка</li></ul></div></section><section class="br"><div class="br-h">3в. Telegram</div><div class="n2"><ul><li>Есть Telegram лида — дай ему контакт продюсера: «Он напишет вам перед созвоном»</li></ul></div><div class="n2"><ul><li>Нет Telegram лида — дай контакт продюсера и попроси: «Скиньте ему, пожалуйста, стикер, чтобы не потеряться»</li></ul></div><div class="n2"><ul><li>Ник продюсера не знаешь — спроси в «Переговорке»</li></ul></div></section><section class="br"><div class="br-h">4. Сообщение в «Назначенные созвоны»</div><div class="n2"><ul><li>Одним сообщением по формату ниже. Без него продюсер не узнает о созвоне</li></ul></div></section></div></div>
+</div></details><details class="sub" id="формат-сообщения-в-назначенные-созвоны"><summary><h3>Формат сообщения в «Назначенные созвоны»</h3></summary><div class="body">
+<p>Одно сообщение, все пункты обязательны:</p>
+<div class="tpl"><button type="button">Скопировать</button><pre>0. TNL / MIR / RAD / AL
+1. Ник лида в Telegram (ником, не ссылкой) или ссылка на WhatsApp
+2. Ссылка на профиль Instagram
+3. Дата и время созвона (МСК)
+4. Ссылка на созвон + ID и код, если Zoom. Если Telegram — напиши «связь в TG»
+5. Прикрепи ВСЕ скриншоты переписки с лидом</pre></div>
+<p>Пример правильного сообщения:</p>
+<div class="tpl"><button type="button">Скопировать</button><pre>0. MIR
+1. @nik_lida
+2. https://www.instagram.com/profil_lida
+3. 17.12 17:00
+4. https://us06web.zoom.us/j/…
+ID 000 0000 0000
+Код 000000
+5. [скриншоты переписки]</pre></div>
+<ul>
+<li>Если всё по формату, бот ответит «📞 MIR, Радмир: созвон … забукано». Это подтверждение, что созвон записан в слоты продюсера.</li>
+<li>Перепутаешь проект в пункте 0 — созвон уйдёт не тому продюсеру.</li>
+<li>Скриншоты нужны, чтобы продюсер знал, что лид уже слышал.</li>
+<li>Ссылку на созвон сначала создай, потом пиши сообщение: без ссылки продюсеру падает пустая заявка.</li>
+<li>В день созвона, если нужно, напомни лиду: «Доброе утро, присылаю ссылку на созвон, продюсер будет ждать вас там».</li>
+</ul>
+</div></details><details class="sub" id="как-создать-ссылку-в-телемосте"><summary><h3>Как создать ссылку в Телемосте</h3></summary><div class="body">
+<p>У Телемоста нет доступа для бота, поэтому ссылку создаёшь сам. Нужен любой бесплатный аккаунт Яндекса.</p>
+<ol>
+<li>Зайди в Яндекс Телемост и нажми «Запланировать в Календаре».</li>
+</ol>
+<p><img class="shot" src="img/telemost-1.jpg" alt="Телемост: кнопка Запланировать в Календаре"></p>
+<ol start="2">
+<li>Заполни: название (например, «Знакомство с TNL»), участники (например, «Никита и Иван»), дата и время, длительность около часа. <strong>Комната ожидания — обязательно «Выключена».</strong> Уведомление — любое. Нажми «Создать».</li>
+</ol>
+<p><img class="shot" src="img/telemost-2.jpg" alt="Телемост: форма нового звонка, комната ожидания выключена, кнопка Создать"></p>
+<ol start="3">
+<li>Появится уведомление «Встреча запланирована в Календаре». Нажми «Открыть в Календаре».</li>
+</ol>
+<p><img class="shot" src="img/telemost-3.jpg" alt="Телемост: уведомление о запланированной встрече"></p>
+<ol start="4">
+<li>В описании события — ссылка на звонок. Скопируй её и отправь лиду.</li>
+</ol>
+<p><img class="shot" src="img/telemost-4.jpg" alt="Яндекс Календарь: ссылка на звонок в описании события"></p>
+</div></details><a class="next" href="#шаг-13-отчитайся">Дальше: Шаг 13. Отчитайся →</a></div></details><details class="sec" id="шаг-13-отчитайся"><summary><h2>Шаг 13. Отчитайся</h2><span class="stepnum">13 из 13</span></summary><div class="body">
+<details class="sub" id="как-считается-работа-и-оплата"><summary><h3>Как считается работа и оплата</h3></summary><div class="body">
+<div class="mmap"><div class="mmap-root">Как считается работа</div><div class="mmap-trunk"></div><div class="mmap-branches"><section class="br"><div class="br-h">Таблица</div><div class="n2"><ul><li>Считается общее количество «зелёных» лидов с твоим именем</li></ul></div></section><section class="br"><div class="br-h">Чат отчётов</div><div class="n2"><ul><li>На каждого лида — 1 скриншот: первое сообщение, которое ты отправил</li></ul></div><div class="n2"><ul><li>На скриншоте должно быть видно имя профиля, чтобы было понятно, кому ты писал</li></ul></div><div class="n2"><ul><li>Руководитель отмечает его ❤️</li></ul></div></section><section class="br"><div class="br-h">Созвон</div><div class="n2"><ul><li>Засчитывается через «Назначенные созвоны»: назначил по правилам, созвон состоялся — руководитель ставит 🔥</li></ul></div></section><section class="br"><div class="br-h">Расчёт</div><div class="n2"><ul><li>В конце расчётного периода оплата считается пропорционально выполненному</li></ul></div><div class="n2"><ul><li>Не сходится — напиши руководителю</li></ul></div></section></div></div>
+</div></details><details class="sub" id="держи-отчёт-в-порядке"><summary><h3>Держи отчёт в порядке</h3></summary><div class="body">
+<p>Возьми за правило: закончил рабочий час или день — зайди в свой чат отчётов и проверь, всё ли скинул. В отчёт — только скриншоты первых сообщений, вопросы по лидам — в «Переговорку».</p></div></details></div></details></main></div>
+<script>
+document.querySelectorAll('.tpl button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('pre').innerText;
+  var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+})});
+function openTo(id){var el=document.getElementById(id);if(!el)return;var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}el.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){openTo(decodeURIComponent(location.hash.slice(1)))});
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
+document.querySelectorAll('aside a, main a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h[0]==='#'){setTimeout(function(){openTo(decodeURIComponent(h.slice(1)))},0)}})});
+document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-open')==='1';document.querySelectorAll('main details').forEach(function(d){d.open=o})})});
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){var t=b.textContent;var done=function(){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1200)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}})});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+</script></body></html>
