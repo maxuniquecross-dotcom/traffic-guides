@@ -115,7 +115,7 @@ ol.pins{list-style:none;counter-reset:p;padding-left:0;margin:8px 0 18px}
 ol.pins li{counter-increment:p;position:relative;padding-left:28px;margin:6px 0}
 ol.pins li::before{content:counter(p);position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:50%;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center}
 img.shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0 18px}
-img.shot.narrow{max-width:360px}
+img.shot.narrow{max-width:min(360px,100%)}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{display:none}h1{font-size:25px}.tpl pre{padding-right:16px;padding-top:44px}}
 </style></head>
 <body><header><nav><a class="brand" href="index.html">Отдел трафика</a><a href="onboarding.html" class="active">Онбординг</a><a href="tnl.html">TNL</a><a href="mir.html">MIR</a><a href="rad.html">RAD</a><a href="al.html">AL</a><a href="table.html">Таблица</a></nav></header>
