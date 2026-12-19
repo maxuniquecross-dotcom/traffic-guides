@@ -130,44 +130,26 @@ AL с 19.12
 
 В Instagram и Facebook тоже можно находить компании: поиск по словам из карты выше, хештеги (#floridapools, #poolrenovation, #poolresurfacing), вкладка «Места» с городом. Но **странице компании не пишем**: дальше ищем владельца и его личный контакт.
 
-## Как найти владельца (ЛПР)
+## Как найти владельца и его контакт
 
-ЛПР — человек, который принимает решение. В маленькой бассейной компании это владелец. Пишем только ему.
-
-### Три источника — и почти наверняка владелец
-
-Владелец почти наверняка найден, если имя совпало хотя бы в двух источниках из трёх.
+### Кто владелец
 
 ```mindmap
-Три источника
-- 1. sunbiz.org — реестр компаний Флориды
+Имя владельца
+- Google Maps
+  - Ответы на отзывы: «Thanks! – John, owner»
+  - Фото и описание компании
+- Сайт компании
+  - Страницы «About us», «Our team», «Meet the owner»
+- sunbiz.org — реестр компаний Флориды
   - Search Records → Search by Entity Name → название компании
-  - Открой запись со статусом ACTIVE
-  - LLC: блок «Authorized Person(s) Detail». MGR или AMBR — владельцы
-  - Inc или Corp: блок «Officer/Director Detail». P (President) — главный
-  - Не нашёл по названию? Компания может работать под другим именем (DBA): Search by Fictitious Name
-  - Registered Agent — часто бухгалтер или юрист, не путай с владельцем
-- 2. myfloridalicense.com — лицензии подрядчиков
-  - Verify a License → Search by Name → название компании
-  - Лицензия бассейнщика: CPC или RP. Рядом имя держателя лицензии
-  - В маленькой компании держатель лицензии обычно и есть владелец
-- 3. Сама компания
-  - Google Maps: ответы на отзывы с подписью «– John, owner»
-  - Сайт: «About us», «Meet the owner», «Our team»
-  - Facebook и Instagram: владелец часто в кадре или подписан в постах
-```
-
-```mindmap
-Насколько уверены
-- Высокая — пиши
-  - Имя совпало в двух источниках из трёх
-  - Например, MGR в sunbiz и подпись в ответах на отзывы
-- Средняя — проверь ещё раз
-  - Имя есть только в одном официальном источнике
-  - Найди подтверждение на сайте, в отзывах или в Facebook
-- Низкая — не пиши
-  - Имя только от ИИ или из сторонних справочников без ссылки
-  - Ищи дальше или переходи к следующей компании
+  - В карточке блок «Authorized Person(s)» или «Officer/Director»: там имена владельцев
+- BBB (bbb.org)
+  - Найди компанию, в профиле блок «Business Management» или «Principal Contacts»
+- LinkedIn
+  - Запрос «название компании owner» или «founder»
+- Поиск Google
+  - Запрос «название компании owner»
 ```
 
 ### Личный контакт владельца
@@ -187,56 +169,6 @@ AL с 19.12
   - Бери контакты, которые компания или владелец выложили сами: сайт, Google Maps, Facebook, LinkedIn
   - Не подходят общий номер офиса с колл-центром, страница компании, почта info@
 ```
-
-### Какой ИИ использовать
-
-ИИ ускоряет поиск в несколько раз, но **только с поиском в интернете**. Без поиска он выдумывает имена.
-
-```mindmap
-ИИ для поиска ЛПР
-- ChatGPT
-  - Бесплатно. Перед вопросом включи поиск: кнопка «Search» или значок глобуса
-- Perplexity (perplexity.ai)
-  - Бесплатно, ищет в интернете сам и всегда даёт ссылки
-- Правила
-  - Пиши запрос на английском: американские сайты так находятся лучше. Ответ можно попросить на русском
-  - Требуй ссылку на каждый факт и открывай её сам
-  - Имя без ссылки не считается
-  - ИИ не заходит в sunbiz и лицензии сам: эти два сайта открывай руками, это 2 минуты
-```
-
-### Промпты
-
-Нажми на промпт — он скопируется. Подставь данные компании вместо `{…}`.
-
-Найти владельца:
-
-```template
-Find the owner of the pool company "{company}" in {city}, Florida. Website: {website}. Instagram: {instagram}.
-Search: Google Maps review replies, the company website (About / Team pages), BBB, LinkedIn, Facebook, local news.
-Answer in Russian, as a table: name, role (owner / president / manager), source link, how sure (high / medium / low).
-Do not guess. If sources disagree, show all names. If nothing is found, write "не найдено".
-```
-
-Найти личный контакт:
-
-```template
-{owner name} is the owner of "{company}", a pool company in {city}, Florida.
-Find their public contacts: a mobile or WhatsApp number published on the company's Google Maps, website, Facebook, Instagram or BBB, and their personal Facebook and LinkedIn profiles.
-Only contacts that the company or the owner published themselves. Give a source link for each one. Answer in Russian.
-```
-
-Проверить сразу 10 компаний:
-
-```template
-For each pool company below (all in Florida), find the owner's name and a public phone number.
-Answer in Russian, as a table: company, owner, phone, source link for the name, source link for the phone, how sure (high / medium / low).
-Do not guess. If not found, write "не найдено".
-{company 1}, {city 1}
-{company 2}, {city 2}
-```
-
-После ответа ИИ сверь имя с sunbiz или лицензией. Совпало — уверенность высокая, пиши.
 
 ## Таблица и балл AL
 
