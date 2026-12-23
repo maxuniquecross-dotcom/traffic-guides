@@ -1,6 +1,6 @@
 # AL: бассейные компании Флориды
 
-<p class="updated">Гайд проекта AL, обновлено 19.12.2026</p>
+<p class="updated">Гайд проекта AL, обновлено 23.12.2026</p>
 
 В AL мы ищем не блогеров, а **компании**: фирмы во Флориде, которые строят, ремонтируют или чистят бассейны. Пишем на английском и только **владельцу**. Общие правила таблицы и отчётов — в онбординге.
 
@@ -19,11 +19,13 @@ AL с 19.12
   - На том же созвоне показываем идеи, как с ИИ получить больше клиентов
   - Не понравятся идеи — инструмент всё равно остаётся у них
 - Как пишем
-  - Сначала видео из «Базы знаний», потом текст
+  - Сначала видео (раздел «Что прикреплять к сообщению»), в WhatsApp следом картинка их бассейна, потом текст
   - Цель каждой переписки — созвон
   - WhatsApp владельца, если нет — его личный Facebook. Instagram-страницам компаний не пишем
 - Генератор картинок
-  - Пока не работает. Персональные картинки не обещаем и не делаем, шлём видео
+  - Работает. В WhatsApp шлём видео и сразу за ним картинку одного из их бассейнов, до и после
+  - Фото «до» берём из их Google Maps, с сайта или из поста
+  - Нет нормального фото: только видео и шаблон 3
 ```
 
 ## Что мы делаем
@@ -32,7 +34,7 @@ AL с 19.12
 
 Компания продаёт клиенту новый бассейн или ремонт старого. Клиент (homeowner) долго думает: не может представить, как это будет выглядеть.
 
-У нас есть инструмент: из одной фотографии двора или старого бассейна он примерно за минуту делает картинку готовой работы. Компания показывает её клиенту до подписания договора, и клиент решается быстрее. Что умеет инструмент, показано в видео из «Базы знаний».
+У нас есть инструмент: из одной фотографии двора или старого бассейна он примерно за минуту делает картинку готовой работы. Компания показывает её клиенту до подписания договора, и клиент решается быстрее. Что умеет инструмент, показано в видео (раздел «Что прикреплять к сообщению»).
 
 ### Наше предложение
 
@@ -58,7 +60,7 @@ AL с 19.12
 1. Найти маленькую бассейную компанию во Флориде.
 2. Найти **имя владельца** и его **личный контакт**: WhatsApp или мобильный, если нет — личный Facebook.
 3. Внести компанию в таблицу через «+ Лид».
-4. Отправить владельцу видео и первое сообщение по шаблону.
+4. Отправить владельцу видео, в WhatsApp ещё картинку их бассейна до и после, и первое сообщение по шаблону.
 5. Скинуть скриншот отправленного сообщения в свою ветку отчётов.
 6. Довести переписку до созвона.
 
@@ -97,6 +99,7 @@ AL с 19.12
   - Другие штаты
   - Камины — на паузе до первого клиента
   - Крупные сети с филиалами по всему штату: до владельца не достучаться
+  - Франшизы, например Premier Pools & Spas
 ```
 
 ## Как искать компании
@@ -199,7 +202,7 @@ AL с 19.12
 - Ответ (AL)
   - Выбери, что ответили: «Нет ответа», «Автоответ / бот», «Человек: интерес», «Человек: отказ», «Созвон назначен»
   - Меняй, когда пришёл ответ: так видно, какие сообщения работают
-  - Комментарий: какой вариант шаблона отправил и что ответили
+  - Комментарий: номер шаблона, который отправил, и что ответили
 ```
 
 ### Как считается балл AL
@@ -241,27 +244,28 @@ AL с 19.12
 
 ## Что прикреплять к сообщению
 
-### Сейчас: видео из «Базы знаний»
+### Видео
 
-Генератор картинок пока не работает. Поэтому к первому сообщению прикрепляем **видео Client Paramount** из чата «База знаний» (сообщение от 14.12, файл client-paramount-pools.mp4). Других материалов не шли.
+К первому сообщению прикрепляем **видео Client Paramount** без цен: [https://clientparamount.com/video/client-paramount-pools-v7-720.mp4](https://clientparamount.com/video/client-paramount-pools-v7-720.mp4). Скачай его один раз и отправляй файлом.
+
+### Картинка их бассейна (WhatsApp)
+
+В WhatsApp сразу за видео шлём картинку одного из их бассейнов, до и после. Фото «до» берём из их Google Maps, с сайта или из поста. Нет нормального фото — только видео и шаблон 3. В Facebook — только видео и шаблон 3.
 
 1. Отправь видео отдельным сообщением, без подписи.
-2. Сразу следом отправь текст по шаблону. Видео первым: так владелец сначала видит результат.
+2. В WhatsApp следом отправь картинку до и после.
+3. Сразу за ними отправь текст по шаблону.
 
 ```mindmap
-Видео: что важно знать
-- Что в нём
+Видео и картинка: что важно знать
+- Что в видео
   - Двор до и после, ремонт старого бассейна, как это выглядит в телефоне
-- В конце видео есть цены и фраза «The first picture is free»
-  - Это обычные тарифы. Нашим первым компаниям во Флориде ставим инструмент бесплатно
+- Картинка
+  - Один из их бассейнов: фото «до» из Google Maps, с сайта или из поста, и та же картинка «после»
+  - Нет нормального фото — только видео и шаблон 3
 - Нельзя
-  - !Обещать персональную картинку: генератор пока выключен
   - !Отправлять ссылки на демо и личные ссылки генератора
 ```
-
-### Когда включат генератор
-
-Алексей напишет в чате, когда генератор заработает. Тогда для владельцев с WhatsApp к видео добавим **персональную картинку**: фото «до» с их страницы и та же картинка «после». Для Facebook хватит видео. До этого объявления делаем только видео.
 
 ## С чего начинаем разговор / шаблоны
 
@@ -273,55 +277,54 @@ AL с 19.12
 Правила сообщений AL
 - Первое сообщение
   - Только владельцу, по имени
-  - Сначала видео, потом текст
+  - Сначала видео, в WhatsApp следом картинка, потом текст
   - Не спрашивай «можно прислать пример?»: пример уже в сообщении
 - Три мысли — не убирай
   - Инструмент бесплатно, ставим на коротком созвоне
   - На созвоне покажем, как с ИИ получить больше клиентов
   - Не понравится — инструмент всё равно остаётся у них
 - Подставь данные
-  - {name} — имя владельца, {company} — компания, {city} — город, {your name} — твоё имя латиницей
+  - {name} — имя владельца, {company} — компания, {your name} — твоё имя латиницей
+  - {where} — откуда фото: google maps listing, website, instagram post или facebook page
 - Как писать
   - С маленьких букв, как в шаблоне: так меньше похоже на рассылку
-  - Не переписывай фразы сам: в чужом языке легко ошибиться. Меняй варианты A, B, C
-  - Отмечай в «Комментарии», какой вариант отправил
+  - Не переписывай фразы сам: в чужом языке легко ошибиться
+  - Пиши в «Комментарии» номер шаблона, который отправил
 - Нельзя
   - !Не называй цену: её обсуждают только на созвоне
   - !Ничего не выдумывай: никаких «мы работали с 50 компаниями» и чужих кейсов как своих
   - !Не раскрывай идеи из созвона в переписке: их рассказывает Алексей
 ```
 
-### Шаблон: первое сообщение владельцу
+### Шаблоны первого сообщения
 
-Отправь видео, затем текст. Подходит для WhatsApp и для личного Facebook.
+Выбери шаблон по ситуации. Номер шаблона запиши в «Комментарий».
 
-Вариант A
+Шаблон 1 — ремонт и чистка, после видео и картинки
 
 ```template
-hi {name}, {your name} from client paramount here 👆
-we built this for florida pool companies: one photo of a yard or an old pool turns into the finished job in about a minute.
-we'd like to set it up for {company} for free on a quick 15-min call, no strings attached, just for your time. on the same call we'll show you a few ideas on how ai can bring you more clients.
-if you don't like them, you keep the tool anyway. does this week work?
+hi {name}, {your name} from client paramount.
+that's the pool from your {where}, remodeled by our tool in about a minute. homeowners see the finished job before they sign.
+we'd set it up free for {company} on a 15-min call, plus a few ideas on how ai can bring you more clients. you keep the tool either way.
+want it?
 ```
 
-Вариант B
+Шаблон 2 — стройка, после видео и картинки
 
 ```template
-hi {name}, quick one 👆 this is our tool for pool companies: homeowners see their own pool finished before they sign.
-we want to give it to {company} for free. we set it up on a short call, fully free, no strings attached, it's just to compensate your time.
-we'll also share a couple of ideas on how ai can get you more clients. if you don't like the offer, you walk off with the tool for free. win-win.
-when are you free for 15 minutes?
+hi {name}, {your name} from client paramount.
+that's a yard from your {where} with a pool our tool added in about a minute. homeowners see it before they sign.
+we'd set it up free for {company} on a 15-min call, plus a few ideas on how ai can bring you more clients. you keep the tool either way.
+want it?
 ```
 
-Вариант C — если у компании есть пост «до и после»
-
-Подходит, когда компания выкладывает пары «было — стало»: пустой двор и готовый бассейн, старый бассейн и после ремонта. Так владелец видит, что мы смотрели его страницу. Вместо {city} — город из этого поста.
+Шаблон 3 — только видео (Facebook или нет фото)
 
 ```template
-hi {name}, saw your before and after post from {city}, great work 👆
-our tool does the same in about a minute: one photo in, the finished pool out, so your client sees the result right away and decides faster.
-we'd like to set it up for {company} for free on a quick call, no strings attached. we'll also show you a few ideas on how ai can bring you more clients. if you don't like them, the tool stays yours.
-does this week work?
+hi {name}, {your name} from client paramount.
+the video shows our tool: one photo becomes the finished pool in about a minute, so homeowners see it before they sign.
+we'd set it up free for {company} on a 15-min call, plus a few ideas on how ai can bring you more clients. you keep the tool either way.
+want it?
 ```
 
 ### Если написал по старому шаблону
@@ -336,12 +339,12 @@ if you don't like them, you keep the tool anyway. does this week work?
 
 Если старое сообщение ушло странице компании, найди владельца и отправь ему первое сообщение по шаблону выше.
 
-### Если не ответили
+### Шаблон 4 — через 2 дня, если молчат
 
-Через 2 дня напиши один раз ещё. Больше не пиши, в «Ответ (AL)» поставь «Нет ответа».
+Напиши один раз. Больше не пиши, в «Ответ (AL)» поставь «Нет ответа».
 
 ```template
-hi {name}, just bumping this up. we'd still love to set the tool up for {company} for free. worth 15 minutes this week?
+hi {name}, would it be a bad idea to set {company} up with this? takes 15 minutes.
 ```
 
 ### Когда писать
@@ -358,7 +361,7 @@ hi {name}, just bumping this up. we'd still love to set the tool up for {company
 Диалог AL
 - Ответил автоответ или бот
   - Короткий ответ из шаблона ниже, «Ответ (AL)» — «Автоответ / бот»
-  - Через 2 дня — сообщение из «Если не ответили»
+  - Через 2 дня — шаблон 4
 - Ответил человек
   - Интерес или «да» → назначь созвон
   - Вопрос → ответь по шаблону и предложи созвон
@@ -401,11 +404,10 @@ perfect, that works. i'll send you the call link shortly. talk soon!
 
 ### «Покажете на дворе моего клиента?», «могу прислать фото»
 
-Фото в переписке не берём: генератор пока выключен. Зови на созвон с этим фото.
+Фото теперь берём.
 
 ```template
-yes, that's exactly what it's for. bring a photo of your client's yard to the call, and we'll set the tool up for you with your own pools right there.
-what day works for you?
+yes, that's exactly what it's for. send me a photo of a yard you're quoting now, and i'll send it back with a pool in it, free. if you know which of your pools should go there, add a picture of that one too.
 ```
 
 ### «Чем это отличается от ChatGPT?»
@@ -435,7 +437,7 @@ in short: using ai to bring you more homeowners who are ready for a pool or a re
 Не спорь. Задай вопросы: нам важно узнать, чем они пользуются.
 
 ```template
-got it, makes sense. what are you using now, and roughly how long does one visual take your team? asking so we don't pitch you the same thing
+got it, makes sense. what are you using now, what do you pay for it, and roughly how long does one visual take your team? asking so we don't pitch you the same thing
 ```
 
 Ответили — поблагодари и всё равно предложи созвон:
@@ -449,8 +451,7 @@ thanks, that helps. ours takes about a minute per picture, and for you it's free
 ### «Пришлите информацию», «напишите на почту»
 
 ```template
-sure, the short video above shows the tool. our site: clientparamount.com/pools
-honestly a 15-min call is faster: we'll set it up for you and show it on your own photos. what day works?
+sure, the short video above shows the tool. honestly a 15-min call is faster: we'll set it up for you and show it on your own photos. what day works?
 ```
 
 Попросили почту — напиши адрес Алексею в «Базе знаний», письмо отправит он.
