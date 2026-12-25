@@ -11,7 +11,7 @@ ROOT = Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "docs"
 PAGES = [("index", "Главная"), ("onboarding", "Онбординг"), ("tnl", "TNL"), ("mir", "MIR"), ("rad", "RAD"), ("al", "AL"), ("table", "Таблица"), ("templates", "Шаблоны")]
 NAV_HIDDEN = {"templates"}  # страница-заглушка для старых ссылок, в меню не показываем
-PLACEHOLDER = re.compile(r"(\{[^{}\n]+\}|\b(?:ФАКТ ПРО БЛОГ|ИМЯ|НИША|ТЕМА|NAME|NICHE)\b)")
+PLACEHOLDER = re.compile(r"(\{[^{}\n]+\}|\b(?:ФАКТ ПРО БЛОГ|ИМЯ|НИША|ТЕМА|ВРЕМЯ|ДЕНЬ|NAME|NICHE|TIME|DAY)\b)")
 
 CSS = """
 :root{--bg:#fbfaf7;--panel:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--accent:#2e5e4e;--accent-soft:#e4efe9;--mark:#fff1c2;--code:#f4f2ec}

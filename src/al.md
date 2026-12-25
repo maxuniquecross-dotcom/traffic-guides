@@ -1,8 +1,40 @@
 # AL: бассейные компании Флориды
 
-<p class="updated">Гайд проекта AL, обновлено 23.12.2026</p>
+<p class="updated">Гайд проекта AL, обновлено 25.12.2026</p>
 
 В AL мы ищем не блогеров, а **компании**: фирмы во Флориде, которые строят, ремонтируют или чистят бассейны. Пишем на английском и только **владельцу**. Общие правила таблицы и отчётов — в онбординге.
+
+## Главное: призыв к действию в каждом сообщении
+
+Каждое сообщение лиду заканчивается конкретным вопросом, который ведёт к созвону. Лучше всего с конкретным временем: человеку остаётся ответить «да» или назвать другое время. Сообщение, которое кончается точкой, даёт лиду свободу: он не знает, что ответить, и пропадает. Общие правила — в [онбординге](onboarding.html#главное-призыв-к-действию-в-каждом-сообщении).
+
+Созвон проводит Алексей. Пиши с маленьких букв, время по Флориде (восточное время, МСК минус 8 часов). По-английски не сочиняй сам: бери другой вариант и меняй только время, день и {company}.
+
+**Не копируй одну и ту же фразу во все чаты:** одинаковые сообщения выглядят как бот, а аккаунт ловит бан. В каждый новый чат бери другой вариант. TIME и DAY замени на время и день, свободное время Алексея уточни в «Переговорке».
+
+```template
+we'd set the tool up for {company} on a 15-min call, free. does tomorrow at TIME your time work?
+```
+
+```template
+15 minutes is all it takes, and you keep the tool either way. would today or tomorrow at TIME work better?
+```
+
+```template
+happy to show it on one of your yards on a quick call. does DAY at TIME work for you?
+```
+
+```template
+i have a free slot tomorrow at TIME your time. want me to hold it for you?
+```
+
+```template
+a quick 15-min call this week and you walk away with the tool for free. is DAY at TIME good?
+```
+
+```template
+on the same call we'll share a few ideas on getting more homeowners through ai. does tomorrow at TIME your time work?
+```
 
 ## Что изменилось 19.12
 
